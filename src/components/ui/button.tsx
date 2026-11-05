@@ -4,29 +4,29 @@ import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:opacity-50 active:scale-[0.99]',
   {
     variants: {
       variant: {
         default:
-          'bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 text-slate-950 font-semibold shadow-md shadow-sky-500/20 hover:from-cyan-300 hover:to-blue-500 hover:shadow-lg hover:shadow-sky-500/30',
+          'bg-[#2563EB] text-white font-semibold shadow-sm hover:bg-[#1D4ED8]',
         secondary:
-          'bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-white/5 hover:border-white/10',
+          'bg-slate-100 text-slate-800 hover:bg-slate-200/80 border border-slate-200/80',
         outline:
-          'border border-border/80 bg-background/50 hover:bg-secondary hover:text-foreground hover:border-sky-500/40 backdrop-blur-sm',
+          'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 hover:border-slate-400 shadow-[0_1px_2px_rgba(15,23,42,0.03)]',
         ghost:
-          'hover:bg-secondary/70 hover:text-foreground text-muted-foreground',
+          'hover:bg-slate-100 hover:text-slate-900 text-slate-600',
         destructive:
-          'bg-red-500/15 text-red-400 border border-red-500/30 hover:bg-red-500/25 hover:border-red-500/50',
+          'bg-red-50 text-red-700 border border-red-200 hover:bg-red-100',
         success:
-          'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 hover:border-emerald-500/50',
-        link: 'text-primary underline-offset-4 hover:underline p-0 h-auto',
+          'bg-[#ECFDF5] text-[#059669] border border-emerald-200 hover:bg-emerald-100',
+        link: 'text-[#2563EB] underline-offset-4 hover:underline p-0 h-auto font-medium',
       },
       size: {
         default: 'h-10 px-4 py-2',
-        sm: 'h-8 rounded-md px-3 text-xs',
-        lg: 'h-11 rounded-lg px-6 text-base font-semibold',
-        icon: 'h-10 w-10',
+        sm: 'h-8 rounded-lg px-3 text-xs',
+        lg: 'h-11 rounded-xl px-5 text-sm font-semibold',
+        icon: 'h-9 w-9',
       },
     },
     defaultVariants: {

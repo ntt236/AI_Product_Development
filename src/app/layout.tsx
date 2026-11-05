@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'AI English Learning Platform',
-  description: 'Nền tảng học tiếng Anh thích ứng thông minh (Adaptive AI English Learning Platform)',
+  title: 'EngRise — Học Tiếng Anh Cá Nhân Hóa',
+  description: 'Nền tảng học tiếng Anh thực chiến theo lộ trình cá nhân hóa chuẩn CEFR & TOEIC.',
 };
 
 export default function RootLayout({

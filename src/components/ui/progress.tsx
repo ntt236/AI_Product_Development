@@ -15,7 +15,7 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
       <div
         ref={ref}
         className={cn(
-          'relative h-2.5 w-full overflow-hidden rounded-full bg-secondary/80 border border-white/5',
+          'relative h-2.5 w-full overflow-hidden rounded-full bg-slate-100 border border-slate-200/70',
           className
         )}
         role="progressbar"
@@ -26,7 +26,7 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
       >
         <div
           className={cn(
-            'h-full w-full flex-1 bg-gradient-to-r from-sky-400 to-blue-500 transition-all duration-500 ease-out',
+            'h-full w-full flex-1 bg-[#2563EB] transition-all duration-500 ease-out rounded-full',
             indicatorClassName
           )}
           style={{ transform: `translateX(-${100 - percentage}%)` }}
