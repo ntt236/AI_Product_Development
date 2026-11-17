@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { signInAction } from '@/modules/auth/actions';
-import { AlertCircle, Lock, Mail, ArrowRight } from 'lucide-react';
+import { AlertCircle, Lock, Mail, ArrowRight, BookOpen } from 'lucide-react';
 
 function LoginForm() {
   const router = useRouter();
@@ -42,7 +42,7 @@ function LoginForm() {
   return (
     <div className="space-y-4">
       {error && (
-        <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -50,8 +50,8 @@ function LoginForm() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-foreground flex items-center gap-1.5" htmlFor="email">
-            <Mail className="w-3.5 h-3.5 text-muted-foreground" />
+          <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5" htmlFor="email">
+            <Mail className="w-3.5 h-3.5 text-slate-400" />
             <span>Email</span>
           </label>
           <Input
@@ -67,8 +67,8 @@ function LoginForm() {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-foreground flex items-center gap-1.5" htmlFor="password">
-            <Lock className="w-3.5 h-3.5 text-muted-foreground" />
+          <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5" htmlFor="password">
+            <Lock className="w-3.5 h-3.5 text-slate-400" />
             <span>Mật khẩu</span>
           </label>
           <Input
@@ -86,16 +86,16 @@ function LoginForm() {
         <Button
           type="submit"
           isLoading={isPending}
-          className="w-full font-bold shadow-lg shadow-cyan-500/20 mt-2"
+          className="w-full mt-2"
         >
           <span>Đăng nhập</span>
-          <ArrowRight className="w-4 h-4 ml-1.5" />
+          <ArrowRight className="w-4 h-4" />
         </Button>
       </form>
 
-      <div className="text-center text-xs text-muted-foreground pt-2">
+      <div className="text-center text-xs text-slate-500 pt-2">
         Chưa có tài khoản?{' '}
-        <Link href="/register" className="text-cyan-400 hover:text-cyan-300 font-semibold underline underline-offset-4">
+        <Link href="/register" className="text-[#2563EB] hover:underline font-semibold">
           Đăng ký ngay
         </Link>
       </div>
@@ -105,24 +105,24 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F8FAFC]">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2 text-2xl font-black tracking-tight">
-            <span>🌱</span>
-            <span className="bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">
-              AI English Platform
+          <Link href="/" className="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-slate-900">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB] text-white shadow-sm">
+              <BookOpen className="h-5 w-5" />
             </span>
+            <span>EngRise</span>
           </Link>
-          <h1 className="text-2xl font-extrabold tracking-tight">Đăng nhập tài khoản</h1>
-          <p className="text-xs text-muted-foreground">
-            Chào mừng trở lại! Tiếp tục hành trình học tập cá nhân hóa của bạn.
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Đăng nhập tài khoản</h1>
+          <p className="text-xs text-slate-500">
+            Chào mừng trở lại! Tiếp tục hành trình học tiếng Anh của bạn.
           </p>
         </div>
 
-        <Card className="shadow-2xl border-cyan-500/20">
+        <Card>
           <CardContent className="p-6 sm:p-8">
-            <Suspense fallback={<div className="text-center text-xs text-muted-foreground py-6">Đang tải biểu mẫu...</div>}>
+            <Suspense fallback={<div className="text-center text-xs text-slate-500 py-6">Đang tải biểu mẫu...</div>}>
               <LoginForm />
             </Suspense>
           </CardContent>

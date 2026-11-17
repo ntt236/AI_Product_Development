@@ -86,7 +86,7 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
     <div className="space-y-6">
       {/* Header */}
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 border border-cyan-500/25 text-cyan-400">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 border border-blue-200 text-[#2563EB]">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Cá nhân hóa trải nghiệm</span>
         </div>
@@ -99,7 +99,7 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
       </div>
 
       {initialState?.isCompleted && (
-        <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center justify-between gap-3">
+        <div className="p-3.5 rounded-xl bg-[#ECFDF5] border border-emerald-200 text-[#059669] text-xs flex items-center justify-between gap-3">
           <span>Bạn đang ở chế độ chỉnh sửa thiết lập Onboarding.</span>
           <Button asChild variant="secondary" size="sm" className="h-7 text-xs">
             <Link href="/dashboard">Về Dashboard</Link>
@@ -108,7 +108,7 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
       )}
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -121,7 +121,7 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                 step === s
-                  ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30 ring-2 ring-cyan-500/40 ring-offset-2 ring-offset-background'
+                  ? 'bg-[#2563EB] text-white shadow-md shadow-sm ring-2 ring-cyan-500/40 ring-offset-2 ring-offset-background'
                   : step > s
                   ? 'bg-emerald-500 text-slate-950 font-black'
                   : 'bg-muted text-muted-foreground'
@@ -142,7 +142,7 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
 
       {/* Step 1: Primary Goal */}
       {step === 1 && (
-        <Card className="shadow-2xl border-cyan-500/20">
+        <Card className="shadow-2xl border-blue-200">
           <CardContent className="p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between pb-3 border-b">
               <div>
@@ -165,8 +165,8 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
                     onClick={() => handleSelectPrimary(g.type)}
                     className={`p-4 rounded-xl border cursor-pointer select-none transition-all flex flex-col justify-between ${
                       isSelected
-                        ? 'border-cyan-500 bg-cyan-500/10 shadow-md shadow-cyan-500/10'
-                        : 'border-border/80 bg-card hover:border-cyan-500/40 hover:bg-white/[0.02]'
+                        ? 'border-cyan-500 bg-blue-50 shadow-md shadow-sm'
+                        : 'border-border/80 bg-card hover:border-blue-200 hover:bg-white/[0.02]'
                     }`}
                   >
                     <div>
@@ -216,7 +216,7 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
 
       {/* Step 2: Secondary Goals */}
       {step === 2 && (
-        <Card className="shadow-2xl border-cyan-500/20">
+        <Card className="shadow-2xl border-blue-200">
           <CardContent className="p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between pb-3 border-b">
               <div>
@@ -239,8 +239,8 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
                     onClick={() => toggleSecondaryGoal(g.type)}
                     className={`p-4 rounded-xl border cursor-pointer select-none transition-all flex flex-col justify-between ${
                       isSelected
-                        ? 'border-cyan-500 bg-cyan-500/10 shadow-md shadow-cyan-500/10'
-                        : 'border-border/80 bg-card hover:border-cyan-500/40 hover:bg-white/[0.02]'
+                        ? 'border-cyan-500 bg-blue-50 shadow-md shadow-sm'
+                        : 'border-border/80 bg-card hover:border-blue-200 hover:bg-white/[0.02]'
                     }`}
                   >
                     <div>
@@ -276,7 +276,7 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
 
       {/* Step 3: Available Study Time & Preferences */}
       {step === 3 && (
-        <Card className="shadow-2xl border-cyan-500/20">
+        <Card className="shadow-2xl border-blue-200">
           <CardContent className="p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between pb-3 border-b">
               <div>
@@ -293,7 +293,7 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
             {/* Daily Time */}
             <div className="space-y-3">
               <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-cyan-400" />
+                <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
                 <span>Thời lượng học mỗi ngày:</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -305,8 +305,8 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
                       onClick={() => setDailyMinutes(t.value)}
                       className={`p-3.5 rounded-xl border cursor-pointer select-none transition-all text-center ${
                         isSelected
-                          ? 'border-cyan-500 bg-cyan-500/10 shadow-md shadow-cyan-500/10'
-                          : 'border-border/80 bg-card hover:border-cyan-500/40 hover:bg-white/[0.02]'
+                          ? 'border-cyan-500 bg-blue-50 shadow-md shadow-sm'
+                          : 'border-border/80 bg-card hover:border-blue-200 hover:bg-white/[0.02]'
                       }`}
                     >
                       <div className="font-bold text-sm text-foreground">{t.label}</div>
@@ -320,7 +320,7 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
             {/* Study Frequency */}
             <div className="space-y-3 pt-2">
               <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-sky-400" />
+                <Calendar className="w-3.5 h-3.5 text-[#2563EB]" />
                 <span>Tần suất học trong tuần:</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -332,8 +332,8 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
                       onClick={() => setStudyDays(f.days)}
                       className={`p-3.5 rounded-xl border cursor-pointer select-none transition-all text-center ${
                         isSelected
-                          ? 'border-cyan-500 bg-cyan-500/10 shadow-md shadow-cyan-500/10'
-                          : 'border-border/80 bg-card hover:border-cyan-500/40 hover:bg-white/[0.02]'
+                          ? 'border-cyan-500 bg-blue-50 shadow-md shadow-sm'
+                          : 'border-border/80 bg-card hover:border-blue-200 hover:bg-white/[0.02]'
                       }`}
                     >
                       <div className="font-bold text-sm text-foreground">{f.label}</div>
@@ -349,7 +349,7 @@ export function OnboardingForm({ initialState }: OnboardingFormProps) {
                 <ArrowLeft className="w-4 h-4 mr-1.5" />
                 <span>Quay lại</span>
               </Button>
-              <Button onClick={handleSubmit} isLoading={isPending} className="font-bold shadow-lg shadow-cyan-500/20">
+              <Button onClick={handleSubmit} isLoading={isPending} className="font-bold shadow-lg shadow-sm">
                 <span>Hoàn tất &amp; Tới Dashboard</span>
                 <Check className="w-4 h-4 ml-1.5" />
               </Button>
