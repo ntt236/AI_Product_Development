@@ -311,19 +311,19 @@ export function LearningPathView({
         <div
           className={`p-4 rounded-xl flex items-center justify-between gap-3 text-sm font-medium border animate-in fade-in duration-200 ${
             feedback.type === 'error'
-              ? 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+              ? 'bg-red-50 text-red-600 border-red-200'
               : feedback.type === 'success'
-              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-              : 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'
+              ? 'bg-[#ECFDF5] text-[#059669] border-emerald-200'
+              : 'bg-blue-50 text-[#2563EB] border-blue-200'
           }`}
         >
           <div className="flex items-center gap-2.5">
             {feedback.type === 'error' ? (
-              <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+              <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             ) : feedback.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0" />
             ) : (
-              <Info className="w-5 h-5 text-cyan-400 shrink-0" />
+              <Info className="w-5 h-5 text-[#2563EB] shrink-0" />
             )}
             <span>{feedback.message}</span>
           </div>
@@ -337,7 +337,7 @@ export function LearningPathView({
       )}
 
       {/* Main Path Header Card */}
-      <Card className="relative overflow-hidden border-cyan-500/25 bg-gradient-to-br from-card via-card to-cyan-950/20">
+      <Card className="relative overflow-hidden border-blue-200 bg-gradient-to-br from-card via-card to-blue-50/40">
         <CardContent className="p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-2">
@@ -365,7 +365,7 @@ export function LearningPathView({
               <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">
                 Mục tiêu CEFR
               </div>
-              <div className="text-xl sm:text-2xl font-black text-cyan-400">
+              <div className="text-xl sm:text-2xl font-black text-[#2563EB]">
                 {initialPath.target_level.toUpperCase()}
               </div>
             </div>
@@ -389,7 +389,7 @@ export function LearningPathView({
               <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">
                 Lịch học hàng tuần
               </div>
-              <div className="text-xl sm:text-2xl font-bold text-emerald-400">
+              <div className="text-xl sm:text-2xl font-bold text-[#059669]">
                 {profile?.dailyMinutes || 30}p / {profile?.studyDays?.length || 5} ngày
               </div>
             </div>
@@ -410,7 +410,7 @@ export function LearningPathView({
                   variant="outline"
                   onClick={handleReject}
                   disabled={isPending}
-                  className="text-rose-400 hover:text-rose-300 hover:bg-rose-500/10"
+                  className="text-red-600 hover:text-red-600 hover:bg-red-50"
                 >
                   <X className="w-4 h-4 mr-1.5" />
                   Từ chối
@@ -466,7 +466,7 @@ export function LearningPathView({
 
             {/* AI Anti-Overwrite Notice */}
             <div className="text-xs text-muted-foreground flex items-center gap-1.5">
-              <Shield className="w-3.5 h-3.5 text-cyan-400" />
+              <Shield className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Quyền kiểm soát thuộc về bạn: AI không thể tự ý ghi đè lộ trình.</span>
             </div>
           </div>
@@ -477,7 +477,7 @@ export function LearningPathView({
       {isCustomizing && (
         <Card className="border-indigo-500/40 bg-gradient-to-br from-indigo-950/20 via-card to-card">
           <CardContent className="p-6 space-y-4">
-            <div className="flex items-center gap-2 text-indigo-400">
+            <div className="flex items-center gap-2 text-indigo-600">
               <Sliders className="w-5 h-5" />
               <h3 className="text-base font-bold tracking-tight">
                 Chế độ tùy chỉnh cấu trúc lộ trình
@@ -525,7 +525,7 @@ export function LearningPathView({
                       className="flex items-center justify-between p-3 rounded-lg bg-black/25 border text-sm"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="font-bold text-cyan-400 text-xs w-6">
+                        <span className="font-bold text-[#2563EB] text-xs w-6">
                           #{idx + 1}
                         </span>
                         <div>
@@ -598,8 +598,8 @@ export function LearningPathView({
           onClick={() => setActiveTab('timeline')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
             activeTab === 'timeline'
-              ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm'
-              : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+              ? 'bg-blue-50 text-[#2563EB] border border-blue-200 shadow-sm'
+              : 'text-muted-foreground hover:text-foreground hover:bg-slate-100'
           }`}
         >
           <Compass className="w-4 h-4" />
@@ -613,8 +613,8 @@ export function LearningPathView({
           onClick={() => setActiveTab('profile')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
             activeTab === 'profile'
-              ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm'
-              : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+              ? 'bg-blue-50 text-[#2563EB] border border-blue-200 shadow-sm'
+              : 'text-muted-foreground hover:text-foreground hover:bg-slate-100'
           }`}
         >
           <BarChart3 className="w-4 h-4" />
@@ -625,8 +625,8 @@ export function LearningPathView({
           onClick={() => setActiveTab('history')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
             activeTab === 'history'
-              ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm'
-              : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+              ? 'bg-blue-50 text-[#2563EB] border border-blue-200 shadow-sm'
+              : 'text-muted-foreground hover:text-foreground hover:bg-slate-100'
           }`}
         >
           <History className="w-4 h-4" />
@@ -642,12 +642,12 @@ export function LearningPathView({
         <div className="space-y-4">
           {/* Informative Advisory Banner if there are planned curriculum topics */}
           {hasPlannedCurriculum && (
-            <div className="p-4 rounded-xl bg-cyan-500/5 border border-cyan-500/20 flex items-start gap-3">
-              <span className="p-1 rounded-md bg-cyan-500/10 text-cyan-400 mt-0.5">
+            <div className="p-4 rounded-xl bg-cyan-500/5 border border-blue-200 flex items-start gap-3">
+              <span className="p-1 rounded-md bg-blue-50 text-[#2563EB] mt-0.5">
                 <Info className="w-4 h-4" />
               </span>
               <div>
-                <div className="text-sm font-semibold text-cyan-400 mb-0.5">
+                <div className="text-sm font-semibold text-[#2563EB] mb-0.5">
                   Nội dung đang được hoàn thiện
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -669,7 +669,7 @@ export function LearningPathView({
                   className="p-5 sm:p-6 flex items-center justify-between cursor-pointer hover:bg-muted/30 transition-colors select-none"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 flex items-center justify-center font-black text-sm shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-[#2563EB] flex items-center justify-center font-black text-sm shrink-0">
                       M{index + 1}
                     </div>
                     <div>
@@ -728,14 +728,14 @@ export function LearningPathView({
                                 <div
                                   key={t.id}
                                   onClick={() => setSelectedTopicInfo(t)}
-                                  className="p-3 rounded-lg bg-card/60 border hover:border-cyan-500/40 hover:bg-cyan-500/5 transition-all flex items-center justify-between gap-3 cursor-pointer group"
+                                  className="p-3 rounded-lg bg-card/60 border hover:border-blue-200 hover:bg-cyan-500/5 transition-all flex items-center justify-between gap-3 cursor-pointer group"
                                 >
                                   <div className="flex items-center gap-3">
-                                    <span className="text-xs font-bold text-muted-foreground group-hover:text-cyan-400 transition-colors w-6">
+                                    <span className="text-xs font-bold text-muted-foreground group-hover:text-[#2563EB] transition-colors w-6">
                                       #{t.position}
                                     </span>
                                     <div>
-                                      <div className="text-sm font-medium group-hover:text-cyan-300 transition-colors">
+                                      <div className="text-sm font-medium group-hover:text-[#2563EB] transition-colors">
                                         {t.title}
                                       </div>
                                       <div className="text-xs text-muted-foreground line-clamp-1">
@@ -818,7 +818,7 @@ export function LearningPathView({
                       <div className="text-xs text-muted-foreground">
                         Độ tin cậy: <strong className="text-foreground">{Math.round(data.confidence * 100)}%</strong> ({data.evidenceCount} bài làm)
                       </div>
-                      <div className="text-xs text-cyan-400 font-semibold pt-1">
+                      <div className="text-xs text-[#2563EB] font-semibold pt-1">
                         Priority Score: {priorityScore.toFixed(2)}
                       </div>
                     </div>
@@ -854,7 +854,7 @@ export function LearningPathView({
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <strong className="text-sm text-indigo-400 font-mono">
+                      <strong className="text-sm text-indigo-600 font-mono">
                         v{v.version_number}
                       </strong>
                       <span className="text-sm font-medium text-foreground">
@@ -886,13 +886,13 @@ export function LearningPathView({
           onClick={() => setSelectedTopicInfo(null)}
         >
           <Card
-            className="w-full max-w-lg shadow-2xl border-cyan-500/30"
+            className="w-full max-w-lg shadow-2xl border-blue-200"
             onClick={(e) => e.stopPropagation()}
           >
             <CardContent className="p-6 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b">
                 <div className="flex items-center gap-2">
-                  <span className="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400">
+                  <span className="p-1.5 rounded-lg bg-blue-50 text-[#2563EB]">
                     <BookOpen className="w-5 h-5" />
                   </span>
                   <h3 className="text-base font-bold tracking-tight">
@@ -912,7 +912,7 @@ export function LearningPathView({
               </p>
 
               {practiceError && (
-                <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
+                <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{practiceError}</span>
                 </div>
@@ -920,8 +920,8 @@ export function LearningPathView({
 
               {selectedTopicInfo.content_status === 'available' ? (
                 <>
-                  <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
-                    <div className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-xl bg-[#ECFDF5] border border-emerald-200 space-y-1">
+                    <div className="text-xs font-semibold text-[#059669] flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Nội dung học tập &amp; Bài tập đã sẵn sàng</span>
                     </div>
@@ -932,7 +932,7 @@ export function LearningPathView({
 
                   {selectedTopicInfo.status === 'locked' && (
                     <div className="p-3 rounded-lg bg-muted/40 border text-xs text-muted-foreground flex items-center gap-2">
-                      <Lock className="w-4 h-4 text-amber-400 shrink-0" />
+                      <Lock className="w-4 h-4 text-[#EA580C] shrink-0" />
                       <span>Đang tạm khóa: Hãy hoàn thành các chủ đề trước trong lộ trình để mở khóa bài học này.</span>
                     </div>
                   )}
@@ -961,8 +961,8 @@ export function LearningPathView({
                 </>
               ) : (
                 <>
-                  <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-1">
-                    <div className="text-xs font-semibold text-amber-400 flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-xl bg-[#FFF7ED] border border-orange-200 space-y-1">
+                    <div className="text-xs font-semibold text-[#EA580C] flex items-center gap-1.5">
                       <Info className="w-4 h-4" />
                       <span>Nội dung giáo trình đang được chuẩn bị</span>
                     </div>

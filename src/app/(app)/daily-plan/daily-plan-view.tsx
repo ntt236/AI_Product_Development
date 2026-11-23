@@ -39,7 +39,7 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
   if (!plan) {
     return (
       <EmptyState
-        icon={<Calendar className="h-8 w-8 text-sky-400" />}
+        icon={<Calendar className="h-8 w-8 text-[#2563EB]" />}
         title="Chưa có kế hoạch học hôm nay"
         description={errorMessage || 'Hệ thống chưa tạo bài học cho ngày hôm nay. Hãy bắt đầu ngay để kích hoạt chuỗi học tập!'}
         actionLabel="Quay lại Dashboard"
@@ -169,7 +169,7 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-border/60">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-semibold text-[#059669]">
               <Sparkles className="h-3 w-3" />
               <span>Daily Practice Hub</span>
             </span>
@@ -185,7 +185,7 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
           </h1>
           <p className="text-sm text-muted-foreground">
             {formatDateVi(plan.plan_date)} • Mục tiêu: <strong className="text-foreground">{plan.target_minutes} phút</strong> • Chúc{' '}
-            <strong className="text-sky-400">{userName}</strong> có một buổi học hứng khởi!
+            <strong className="text-[#2563EB]">{userName}</strong> có một buổi học hứng khởi!
           </p>
         </div>
 
@@ -209,14 +209,14 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
       )}
 
       {successMessage && (
-        <div className="flex items-center justify-between p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-950/20 text-emerald-300 text-sm">
+        <div className="flex items-center justify-between p-3.5 rounded-xl border border-emerald-200 bg-[#ECFDF5] text-[#059669] text-sm">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="h-4 w-4 text-[#059669] shrink-0" />
             <span>{successMessage}</span>
           </div>
           <button
             onClick={() => setSuccessMessage(null)}
-            className="text-emerald-400 hover:text-emerald-200 text-xs px-2 py-1"
+            className="text-[#059669] hover:text-emerald-200 text-xs px-2 py-1"
           >
             ✕
           </button>
@@ -234,7 +234,7 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
                 Thời lượng đã học
               </span>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl sm:text-3xl font-extrabold text-sky-400">
+                <span className="text-2xl sm:text-3xl font-extrabold text-[#2563EB]">
                   {plan.completed_minutes}
                 </span>
                 <span className="text-sm text-muted-foreground">/ {plan.target_minutes} phút</span>
@@ -246,7 +246,7 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
                 Nhiệm vụ hoàn tất
               </span>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl sm:text-3xl font-extrabold text-emerald-400">
+                <span className="text-2xl sm:text-3xl font-extrabold text-[#059669]">
                   {completedTasksCount}
                 </span>
                 <span className="text-sm text-muted-foreground">/ {tasks.length} bài</span>
@@ -304,10 +304,10 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
                 key={task.id}
                 className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-xl border transition-all ${
                   isCompleted
-                    ? 'border-emerald-500/30 bg-emerald-950/15 text-emerald-200'
+                    ? 'border-emerald-200 bg-[#ECFDF5] text-emerald-200'
                     : isSkipped
                     ? 'border-border/40 bg-secondary/20 opacity-60'
-                    : 'border-border/80 bg-card/80 hover:border-sky-500/40 hover:shadow-md hover:shadow-sky-500/5'
+                    : 'border-border/80 bg-card/80 hover:border-blue-200 hover:shadow-md hover:shadow-sm'
                 }`}
               >
                 {/* Task info */}
@@ -315,10 +315,10 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
                   <div
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
                       isCompleted
-                        ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                        ? 'bg-[#ECFDF5] text-[#059669] border border-emerald-200'
                         : isSkipped
-                        ? 'bg-secondary text-muted-foreground border border-white/5'
-                        : 'bg-sky-500/15 text-sky-400 border border-sky-500/30'
+                        ? 'bg-secondary text-muted-foreground border border-slate-200/80'
+                        : 'bg-blue-50 text-[#2563EB] border border-blue-200'
                     }`}
                   >
                     {isCompleted ? '✓' : isSkipped ? '✕' : task.position}
@@ -358,7 +358,7 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
                       )}
 
                       {isCompleted && task.accuracy !== null && task.accuracy !== undefined && (
-                        <span className="text-xs font-semibold text-emerald-400">
+                        <span className="text-xs font-semibold text-[#059669]">
                           Chính xác: {Math.round(task.accuracy * 100)}%
                         </span>
                       )}
@@ -406,7 +406,7 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
                   )}
 
                   {isRunnable && isPendingTask && (
-                    <Button asChild size="sm" variant="default" className="gap-1.5 shadow-md shadow-sky-500/20">
+                    <Button asChild size="sm" variant="default" className="gap-1.5 shadow-md shadow-sm">
                       <Link href={`/daily-plan/practice/${task.id}`}>
                         <Play className="h-3.5 w-3.5 fill-current" />
                         <span>Học &amp; Luyện tập</span>
@@ -446,10 +446,10 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
           ========================================================================= */}
       {selectedPlannedTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg rounded-2xl border border-amber-500/30 bg-card p-6 shadow-2xl space-y-4">
+          <div className="relative w-full max-w-lg rounded-2xl border border-orange-200 bg-card p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-border/60">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF7ED] text-[#EA580C]">
                   <HelpCircle className="h-5 w-5" />
                 </div>
                 <div>
@@ -472,7 +472,7 @@ export function DailyPlanView({ initialPlan, error: initialError, userName }: Da
               và sẽ sớm được cập nhật.
             </p>
 
-            <div className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-xs text-amber-200 leading-relaxed">
+            <div className="p-3.5 rounded-xl border border-orange-200 bg-[#FFF7ED] text-xs text-amber-200 leading-relaxed">
               💡 <strong>Cam kết chất lượng:</strong> Nền tảng không tạo câu hỏi giả lập hoặc điểm số ảo. Hãy
               ưu tiên hoàn thành các bài có nhãn <strong>&quot;✓ Có bài tập tương tác&quot;</strong> để được
               hệ thống chấm điểm và ghi nhận tiến độ thực tế!
