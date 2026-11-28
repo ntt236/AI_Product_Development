@@ -25,6 +25,7 @@ import {
   ArrowLeft,
   Lightbulb,
   X,
+  Volume2,
 } from 'lucide-react';
 import type {
   CuratedVocabularyItem,
@@ -105,6 +106,20 @@ export function VocabularyView({
     setTimeout(() => {
       setFeedbackMessage(null);
     }, 4500);
+  };
+
+  const speakWord = (text: string, e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      // Ignore speech synthesis errors on unsupported browsers
+    }
   };
 
   // Re-calculate stats based on current notebook
@@ -309,15 +324,15 @@ export function VocabularyView({
         <div
           className={`p-4 rounded-xl flex items-center justify-between gap-3 text-sm font-medium border animate-in fade-in slide-in-from-top-2 duration-200 ${
             feedbackMessage.type === 'success'
-              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-              : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+              ? 'bg-[#ECFDF5] text-[#059669] border-emerald-200'
+              : 'bg-red-50 text-red-600 border-red-200'
           }`}
         >
           <div className="flex items-center gap-2.5">
             {feedbackMessage.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0" />
             ) : (
-              <XCircle className="w-5 h-5 text-rose-400 shrink-0" />
+              <XCircle className="w-5 h-5 text-red-600 shrink-0" />
             )}
             <span>{feedbackMessage.text}</span>
           </div>
@@ -334,7 +349,7 @@ export function VocabularyView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            <span className="p-2 rounded-xl bg-blue-50 text-[#2563EB] border border-blue-200">
               <BookOpen className="w-5 h-5" />
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
@@ -348,7 +363,7 @@ export function VocabularyView({
 
         <Button
           onClick={() => setShowAddModal(true)}
-          className="shadow-lg shadow-cyan-500/20 shrink-0"
+          className="shadow-lg shadow-sm shrink-0"
         >
           <Plus className="w-4 h-4 mr-1.5" />
           Thêm từ mới
@@ -360,16 +375,16 @@ export function VocabularyView({
         <Card
           className={`relative overflow-hidden transition-all ${
             stats.dueWords > 0
-              ? 'border-amber-500/40 bg-gradient-to-br from-amber-500/10 via-card to-card'
+              ? 'border-orange-200 bg-gradient-to-br from-amber-500/10 via-card to-card'
               : ''
           }`}
         >
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5">
               <span>Cần ôn hôm nay</span>
-              <Clock className={`w-4 h-4 ${stats.dueWords > 0 ? 'text-amber-400' : 'text-muted-foreground'}`} />
+              <Clock className={`w-4 h-4 ${stats.dueWords > 0 ? 'text-[#EA580C]' : 'text-muted-foreground'}`} />
             </div>
-            <div className={`text-2xl sm:text-3xl font-black ${stats.dueWords > 0 ? 'text-amber-400' : 'text-foreground'}`}>
+            <div className={`text-2xl sm:text-3xl font-black ${stats.dueWords > 0 ? 'text-[#EA580C]' : 'text-foreground'}`}>
               {stats.dueWords}
             </div>
             <div className="text-xs text-muted-foreground mt-1 truncate">
@@ -382,9 +397,9 @@ export function VocabularyView({
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5">
               <span>Tổng từ đã lưu</span>
-              <Bookmark className="w-4 h-4 text-cyan-400" />
+              <Bookmark className="w-4 h-4 text-[#2563EB]" />
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-cyan-400">
+            <div className="text-2xl sm:text-3xl font-black text-[#2563EB]">
               {stats.totalWords}
             </div>
             <div className="text-xs text-muted-foreground mt-1 truncate">
@@ -397,9 +412,9 @@ export function VocabularyView({
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5">
               <span>Đang rèn luyện</span>
-              <Flame className="w-4 h-4 text-sky-400" />
+              <Flame className="w-4 h-4 text-[#2563EB]" />
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-sky-400">
+            <div className="text-2xl sm:text-3xl font-black text-[#2563EB]">
               {stats.learningWords + stats.reviewingWords}
             </div>
             <div className="text-xs text-muted-foreground mt-1 truncate">
@@ -412,9 +427,9 @@ export function VocabularyView({
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5">
               <span>Đã thuộc sâu</span>
-              <Trophy className="w-4 h-4 text-emerald-400" />
+              <Trophy className="w-4 h-4 text-[#059669]" />
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-emerald-400">
+            <div className="text-2xl sm:text-3xl font-black text-[#059669]">
               {stats.masteredWords}
             </div>
             <div className="text-xs text-muted-foreground mt-1 truncate">
@@ -433,8 +448,8 @@ export function VocabularyView({
           }}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
             activeTab === 'due'
-              ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm'
-              : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+              ? 'bg-blue-50 text-[#2563EB] border border-blue-200 shadow-sm'
+              : 'text-muted-foreground hover:text-foreground hover:bg-slate-100'
           }`}
         >
           <Clock className="w-4 h-4" />
@@ -454,8 +469,8 @@ export function VocabularyView({
           }}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
             activeTab === 'notebook'
-              ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm'
-              : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+              ? 'bg-blue-50 text-[#2563EB] border border-blue-200 shadow-sm'
+              : 'text-muted-foreground hover:text-foreground hover:bg-slate-100'
           }`}
         >
           <BookOpen className="w-4 h-4" />
@@ -472,8 +487,8 @@ export function VocabularyView({
           }}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
             activeTab === 'curated'
-              ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm'
-              : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+              ? 'bg-blue-50 text-[#2563EB] border border-blue-200 shadow-sm'
+              : 'text-muted-foreground hover:text-foreground hover:bg-slate-100'
           }`}
         >
           <Layers className="w-4 h-4" />
@@ -515,9 +530,9 @@ export function VocabularyView({
                   }
                 />
               ) : (
-                <Card className="relative overflow-hidden border-cyan-500/30 bg-gradient-to-br from-card via-card to-cyan-950/20 text-center p-6 sm:p-10">
+                <Card className="relative overflow-hidden border-blue-200 bg-gradient-to-br from-card via-card to-blue-50/40 text-center p-6 sm:p-10">
                   <div className="max-w-xl mx-auto space-y-4">
-                    <div className="w-14 h-14 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+                    <div className="w-14 h-14 mx-auto rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#2563EB]">
                       <Sparkles className="w-7 h-7" />
                     </div>
 
@@ -534,7 +549,7 @@ export function VocabularyView({
                       <Button
                         size="lg"
                         onClick={startReviewSession}
-                        className="shadow-xl shadow-cyan-500/25 px-8 font-bold text-base"
+                        className="shadow-xl shadow-sm px-8 font-bold text-base"
                       >
                         <Flame className="w-5 h-5 mr-2" />
                         Bắt đầu phiên ôn tập ({dueList.length} từ)
@@ -552,7 +567,7 @@ export function VocabularyView({
                             key={w.id}
                             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs bg-muted/60 border border-border text-foreground"
                           >
-                            <span className="font-semibold text-cyan-400">{w.word}</span>
+                            <span className="font-semibold text-[#2563EB]">{w.word}</span>
                             <span className="text-muted-foreground">({w.meaning_vi})</span>
                           </span>
                         ))}
@@ -605,8 +620,8 @@ export function VocabularyView({
                       onClick={() => setIsFlipped((prev) => !prev)}
                       className={`group cursor-pointer select-none rounded-2xl p-6 sm:p-10 min-h-[340px] flex flex-col justify-between transition-all duration-300 relative border ${
                         isFlipped
-                          ? 'bg-card border-cyan-500/60 shadow-xl shadow-cyan-500/10'
-                          : 'bg-card/90 border-border hover:border-cyan-500/40 shadow-lg'
+                          ? 'bg-card border-blue-200 shadow-xl shadow-sm'
+                          : 'bg-card/90 border-border hover:border-blue-200 shadow-lg'
                       }`}
                     >
                       {/* Top bar on card */}
@@ -623,8 +638,19 @@ export function VocabularyView({
 
                       {/* Main Card Content */}
                       <div className="text-center my-auto py-6">
-                        <div className="text-3xl sm:text-4xl font-black text-cyan-400 tracking-tight mb-2">
-                          {currentCard.word}
+                        <div className="flex items-center justify-center gap-3 mb-2">
+                          <div className="text-3xl sm:text-4xl font-black text-[#2563EB] tracking-tight">
+                            {currentCard.word}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={(e) => speakWord(currentCard.word, e)}
+                            title="Nghe phát âm"
+                            aria-label={`Nghe phát âm từ ${currentCard.word}`}
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-[#2563EB] border border-blue-200 hover:bg-blue-100 transition-colors"
+                          >
+                            <Volume2 className="w-5 h-5" />
+                          </button>
                         </div>
 
                         {currentCard.ipa && (
@@ -641,26 +667,26 @@ export function VocabularyView({
 
                         {/* Front: Prompt reminder */}
                         {!isFlipped ? (
-                          <div className="max-w-md mx-auto p-4 rounded-xl bg-white/[0.03] border border-border/50 text-sm text-muted-foreground flex items-center justify-center gap-2">
-                            <Lightbulb className="w-4 h-4 text-amber-400 shrink-0" />
+                          <div className="max-w-md mx-auto p-4 rounded-xl bg-slate-50 border border-border/50 text-sm text-muted-foreground flex items-center justify-center gap-2">
+                            <Lightbulb className="w-4 h-4 text-[#EA580C] shrink-0" />
                             <span>Hãy thử nhớ lại nghĩa tiếng Việt và cách sử dụng trước khi lật thẻ.</span>
                           </div>
                         ) : (
                           /* Back: Meaning and example */
                           <div className="max-w-md mx-auto space-y-3 text-left animate-in fade-in duration-200">
-                            <div className="text-center text-lg sm:text-xl font-bold text-emerald-400">
+                            <div className="text-center text-lg sm:text-xl font-bold text-[#059669]">
                               {currentCard.meaning_vi}
                             </div>
 
                             {currentCard.example && (
                               <div className="p-3.5 rounded-xl bg-muted/40 border-l-4 border-cyan-400 text-sm leading-relaxed text-foreground">
-                                <span className="font-semibold text-xs text-cyan-400 block mb-1">Ví dụ ngữ cảnh:</span>
+                                <span className="font-semibold text-xs text-[#2563EB] block mb-1">Ví dụ ngữ cảnh:</span>
                                 <em>&quot;{currentCard.example}&quot;</em>
                               </div>
                             )}
 
                             {currentCard.custom_notes && (
-                              <div className="text-xs text-amber-400 flex items-start gap-1.5 pt-1">
+                              <div className="text-xs text-[#EA580C] flex items-start gap-1.5 pt-1">
                                 <span>📌</span>
                                 <span>Ghi chú cá nhân: {currentCard.custom_notes}</span>
                               </div>
@@ -676,24 +702,46 @@ export function VocabularyView({
                     </div>
                   )}
 
-                  {/* Recall Action Buttons */}
-                  <div className="grid grid-cols-2 gap-4 pt-2">
+                  {/* Recall Action Buttons: Quên / Khó / Tốt / Dễ */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                     <button
+                      type="button"
                       onClick={() => handleCardRecall('forgot')}
-                      className="p-4 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition-all flex flex-col items-center justify-center gap-1 text-center"
+                      className="p-3.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 transition-all flex flex-col items-center justify-center gap-1 text-center"
                     >
-                      <XCircle className="w-6 h-6 mb-0.5" />
-                      <span className="font-bold text-sm">Chưa nhớ</span>
-                      <span className="text-[11px] opacity-75">Ôn lại sau 1 ngày</span>
+                      <XCircle className="w-5 h-5 mb-0.5" />
+                      <span className="font-bold text-sm">Quên</span>
+                      <span className="text-[11px] opacity-80">Ôn lại sau 1 ngày</span>
                     </button>
 
                     <button
-                      onClick={() => handleCardRecall('remembered')}
-                      className="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 transition-all flex flex-col items-center justify-center gap-1 text-center"
+                      type="button"
+                      onClick={() => handleCardRecall('forgot')}
+                      className="p-3.5 rounded-xl border border-orange-200 bg-[#FFF7ED] hover:bg-orange-100 text-[#EA580C] transition-all flex flex-col items-center justify-center gap-1 text-center"
                     >
-                      <CheckCircle2 className="w-6 h-6 mb-0.5" />
-                      <span className="font-bold text-sm">Đã nhớ</span>
-                      <span className="text-[11px] opacity-75">Tăng chu kỳ ôn tiếp</span>
+                      <RotateCcw className="w-5 h-5 mb-0.5" />
+                      <span className="font-bold text-sm">Khó</span>
+                      <span className="text-[11px] opacity-80">Củng cố sau 1 ngày</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleCardRecall('remembered')}
+                      className="p-3.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#2563EB] transition-all flex flex-col items-center justify-center gap-1 text-center"
+                    >
+                      <Check className="w-5 h-5 mb-0.5" />
+                      <span className="font-bold text-sm">Tốt</span>
+                      <span className="text-[11px] opacity-80">Tăng chu kỳ ôn</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleCardRecall('remembered')}
+                      className="p-3.5 rounded-xl border border-emerald-200 bg-[#ECFDF5] hover:bg-emerald-100 text-[#059669] transition-all flex flex-col items-center justify-center gap-1 text-center"
+                    >
+                      <CheckCircle2 className="w-5 h-5 mb-0.5" />
+                      <span className="font-bold text-sm">Dễ</span>
+                      <span className="text-[11px] opacity-80">Nhớ chắc, giãn lịch</span>
                     </button>
                   </div>
                 </div>
@@ -703,7 +751,7 @@ export function VocabularyView({
                 /* =============================================================== */
                 <Card className="p-6 sm:p-8 space-y-6">
                   <div className="text-center space-y-2">
-                    <div className="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <div className="w-12 h-12 mx-auto rounded-full bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center text-[#059669]">
                       <Trophy className="w-6 h-6" />
                     </div>
                     <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
@@ -716,18 +764,18 @@ export function VocabularyView({
 
                   {/* Summary Counters */}
                   <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto">
-                    <div className="text-center p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
-                      <div className="text-2xl font-black text-emerald-400">
+                    <div className="text-center p-4 rounded-xl bg-[#ECFDF5] border border-emerald-200">
+                      <div className="text-2xl font-black text-[#059669]">
                         {sessionResults.filter((r) => r.result === 'remembered').length}
                       </div>
-                      <div className="text-xs font-semibold text-emerald-400 mt-0.5">Đã nhớ tốt</div>
+                      <div className="text-xs font-semibold text-[#059669] mt-0.5">Đã nhớ tốt</div>
                     </div>
 
-                    <div className="text-center p-4 rounded-xl bg-rose-500/10 border border-rose-500/30">
-                      <div className="text-2xl font-black text-rose-400">
+                    <div className="text-center p-4 rounded-xl bg-red-50 border border-red-200">
+                      <div className="text-2xl font-black text-red-600">
                         {sessionResults.filter((r) => r.result === 'forgot').length}
                       </div>
-                      <div className="text-xs font-semibold text-rose-400 mt-0.5">Chưa nhớ</div>
+                      <div className="text-xs font-semibold text-red-600 mt-0.5">Chưa nhớ</div>
                     </div>
                   </div>
 
@@ -747,7 +795,7 @@ export function VocabularyView({
                           const preview = calculateNextReviewSchedule(item.consecutive_correct, result);
                           return (
                             <tr key={item.id} className="hover:bg-muted/30">
-                              <td className="p-3 font-semibold text-cyan-400">
+                              <td className="p-3 font-semibold text-[#2563EB]">
                                 {item.word}
                               </td>
                               <td className="p-3">
@@ -774,7 +822,7 @@ export function VocabularyView({
                       size="lg"
                       onClick={handleCompleteReviewSession}
                       isLoading={isSubmittingSession}
-                      className="w-full sm:w-auto px-8 font-bold shadow-lg shadow-cyan-500/20"
+                      className="w-full sm:w-auto px-8 font-bold shadow-lg shadow-sm"
                     >
                       <Check className="w-4 h-4 mr-2" />
                       Lưu &amp; Hoàn thành phiên ôn
@@ -819,8 +867,8 @@ export function VocabularyView({
                   onClick={() => setStatusFilter(tab.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
                     statusFilter === tab.id
-                      ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+                      ? 'bg-blue-50 text-[#2563EB] border border-blue-200'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-slate-100'
                   }`}
                 >
                   {tab.label}
@@ -865,14 +913,14 @@ export function VocabularyView({
                     key={item.id}
                     hoverGlow
                     className={`flex flex-col justify-between transition-all ${
-                      isDue ? 'border-amber-500/40 bg-gradient-to-br from-amber-500/5 via-card to-card' : ''
+                      isDue ? 'border-orange-200 bg-gradient-to-br from-amber-500/5 via-card to-card' : ''
                     }`}
                   >
                     <CardContent className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                       <div>
                         {/* Word & Status Header */}
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <h3 className="text-xl font-black text-cyan-400 tracking-tight">
+                          <h3 className="text-xl font-black text-[#2563EB] tracking-tight">
                             {item.word}
                           </h3>
 
@@ -909,7 +957,7 @@ export function VocabularyView({
                         </div>
 
                         {/* Meaning */}
-                        <div className="text-sm font-semibold text-emerald-400 mb-3">
+                        <div className="text-sm font-semibold text-[#059669] mb-3">
                           {item.meaning_vi}
                         </div>
 
@@ -922,7 +970,7 @@ export function VocabularyView({
 
                         {/* Custom notes */}
                         {item.custom_notes && (
-                          <div className="text-xs text-amber-400 flex items-start gap-1 mb-2">
+                          <div className="text-xs text-[#EA580C] flex items-start gap-1 mb-2">
                             <span>📌</span>
                             <span>{item.custom_notes}</span>
                           </div>
@@ -939,7 +987,7 @@ export function VocabularyView({
                           onClick={() => handleDeleteWord(item.id, item.word)}
                           disabled={isPending}
                           title="Xóa khỏi sổ từ"
-                          className="text-muted-foreground hover:text-rose-400 p-1 rounded transition-colors"
+                          className="text-muted-foreground hover:text-red-600 p-1 rounded transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -964,7 +1012,7 @@ export function VocabularyView({
               onClick={() => setCuratedTopic('all')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 curatedTopic === 'all'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
+                  ? 'bg-blue-50 text-[#2563EB] border border-blue-200'
                   : 'bg-card/60 text-muted-foreground border hover:text-foreground'
               }`}
             >
@@ -974,7 +1022,7 @@ export function VocabularyView({
               onClick={() => setCuratedTopic('daily')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 curatedTopic === 'daily'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
+                  ? 'bg-blue-50 text-[#2563EB] border border-blue-200'
                   : 'bg-card/60 text-muted-foreground border hover:text-foreground'
               }`}
             >
@@ -984,7 +1032,7 @@ export function VocabularyView({
               onClick={() => setCuratedTopic('office')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 curatedTopic === 'office'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
+                  ? 'bg-blue-50 text-[#2563EB] border border-blue-200'
                   : 'bg-card/60 text-muted-foreground border hover:text-foreground'
               }`}
             >
@@ -1005,7 +1053,7 @@ export function VocabularyView({
                   <CardContent className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <h3 className="text-xl font-black text-cyan-400 tracking-tight">
+                        <h3 className="text-xl font-black text-[#2563EB] tracking-tight">
                           {cur.word}
                         </h3>
                         <span className="text-xs italic text-muted-foreground">
@@ -1017,7 +1065,7 @@ export function VocabularyView({
                         Phiên âm: <strong className="text-foreground">{cur.ipa}</strong>
                       </div>
 
-                      <div className="text-sm font-semibold text-emerald-400 mb-3">
+                      <div className="text-sm font-semibold text-[#059669] mb-3">
                         {cur.meaning_vi}
                       </div>
 
@@ -1026,7 +1074,7 @@ export function VocabularyView({
                       </div>
 
                       {cur.note && (
-                        <div className="text-xs text-amber-400 flex items-start gap-1">
+                        <div className="text-xs text-[#EA580C] flex items-start gap-1">
                           <span>📌</span>
                           <span>{cur.note}</span>
                         </div>
@@ -1035,7 +1083,7 @@ export function VocabularyView({
 
                     <div className="mt-4 pt-3 border-t border-border/50">
                       {alreadySaved ? (
-                        <div className="text-xs text-emerald-400 flex items-center justify-center gap-1.5 font-semibold py-1.5">
+                        <div className="text-xs text-[#059669] flex items-center justify-center gap-1.5 font-semibold py-1.5">
                           <Check className="w-4 h-4" />
                           <span>Đã lưu trong sổ từ</span>
                         </div>
@@ -1054,7 +1102,7 @@ export function VocabularyView({
                             })
                           }
                           disabled={savingWord}
-                          className="w-full text-xs font-semibold text-cyan-400 hover:text-cyan-300"
+                          className="w-full text-xs font-semibold text-[#2563EB] hover:text-[#2563EB]"
                         >
                           <Bookmark className="w-3.5 h-3.5 mr-1.5" />
                           Lưu vào sổ từ
@@ -1074,11 +1122,11 @@ export function VocabularyView({
       {/* ===================================================================== */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-          <Card className="w-full max-w-lg shadow-2xl border-cyan-500/30">
+          <Card className="w-full max-w-lg shadow-2xl border-blue-200">
             <CardContent className="p-6">
               <div className="flex items-center justify-between pb-4 mb-4 border-b">
                 <div className="flex items-center gap-2">
-                  <span className="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400">
+                  <span className="p-1.5 rounded-lg bg-blue-50 text-[#2563EB]">
                     <Plus className="w-5 h-5" />
                   </span>
                   <h2 className="text-lg font-bold tracking-tight">
@@ -1113,7 +1161,7 @@ export function VocabularyView({
               >
                 <div>
                   <label className="block text-xs font-semibold mb-1.5">
-                    Từ vựng tiếng Anh <span className="text-rose-400">*</span>
+                    Từ vựng tiếng Anh <span className="text-red-600">*</span>
                   </label>
                   <Input
                     required
@@ -1125,7 +1173,7 @@ export function VocabularyView({
 
                 <div>
                   <label className="block text-xs font-semibold mb-1.5">
-                    Nghĩa tiếng Việt <span className="text-rose-400">*</span>
+                    Nghĩa tiếng Việt <span className="text-red-600">*</span>
                   </label>
                   <Input
                     required

@@ -1,18 +1,16 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getCurrentUserProfile } from '@/modules/profile/services';
-import { Navbar } from '@/components/layout/navbar';
 import {
   getCuratedVocabularyList,
   getDueVocabularyList,
   getUserVocabularyList,
   getVocabularyStats,
 } from '@/modules/vocabulary/services';
-import { getUserStreak } from '@/modules/streak/services';
 import { VocabularyView } from './vocabulary-view';
 
 export const metadata = {
-  title: 'Sổ từ vựng & Ôn tập — AI English Learning Platform',
+  title: 'Sổ từ vựng & Ôn tập — EngRise',
   description: 'Quản lý sổ từ vựng cá nhân, củng cố phản xạ và lịch ôn tập giãn cách.',
 };
 
@@ -31,33 +29,21 @@ export default async function VocabularyPage() {
     redirect('/onboarding');
   }
 
-  // Fetch vocabulary data for user
   const curated = getCuratedVocabularyList();
-  const notebook = await getUserVocabularyList(user.id);
-  const dueList = await getDueVocabularyList(user.id);
-  const stats = await getVocabularyStats(user.id);
-  const streak = await getUserStreak(user.id);
+  const [notebook, dueList, stats] = await Promise.all([
+    getUserVocabularyList(user.id),
+    getDueVocabularyList(user.id),
+    getVocabularyStats(user.id),
+  ]);
 
   return (
-    <div className="min-h-screen bg-background pb-16">
-      <Navbar
-        displayName={profile.display_name || undefined}
-        email={user.email}
-        activePath="vocabulary"
-        streak={{
-          currentStreak: streak.currentStreak,
-          hasStudiedToday: streak.hasStudiedToday,
-        }}
+    <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-7 pb-16">
+      <VocabularyView
+        initialCurated={curated}
+        initialNotebook={notebook}
+        initialDue={dueList}
+        initialStats={stats}
       />
-
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 pt-6 max-w-7xl">
-        <VocabularyView
-          initialCurated={curated}
-          initialNotebook={notebook}
-          initialDue={dueList}
-          initialStats={stats}
-        />
-      </main>
-    </div>
+    </main>
   );
 }
