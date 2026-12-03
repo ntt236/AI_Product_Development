@@ -183,7 +183,7 @@ export function AssessmentTestRunner({
             style={{
               width: '100%',
               height: '8px',
-              backgroundColor: 'rgba(255, 255, 255, 0.08)',
+              backgroundColor: '#e2e8f0',
               borderRadius: '999px',
               overflow: 'hidden',
             }}
@@ -223,10 +223,10 @@ export function AssessmentTestRunner({
         className="card"
         style={{
           padding: '2rem',
-          borderRadius: '14px',
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border-color)',
-          boxShadow: '0 8px 30px rgba(0, 0, 0, 0.25)',
+          borderRadius: '16px',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
+          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
         }}
       >
         {/* Question Header Metadata */}
@@ -237,7 +237,7 @@ export function AssessmentTestRunner({
             alignItems: 'center',
             marginBottom: '1.5rem',
             paddingBottom: '1rem',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            borderBottom: '1px solid #f1f5f9',
           }}
         >
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
@@ -263,12 +263,12 @@ export function AssessmentTestRunner({
             style={{
               padding: '1.25rem 1.5rem',
               borderRadius: '10px',
-              backgroundColor: 'rgba(255, 255, 255, 0.03)',
-              borderLeft: '4px solid var(--accent-cyan)',
+              backgroundColor: '#f8fafc',
+              borderLeft: '4px solid #2563eb',
               marginBottom: '1.75rem',
               lineHeight: 1.7,
               fontSize: '0.98rem',
-              color: '#e2e8f0',
+              color: '#334155',
               whiteSpace: 'pre-line',
             }}
           >
@@ -308,12 +308,12 @@ export function AssessmentTestRunner({
                   padding: '1rem 1.25rem',
                   borderRadius: '10px',
                   background: isSelected
-                    ? 'rgba(56, 189, 248, 0.15)'
-                    : 'rgba(255, 255, 255, 0.03)',
+                    ? '#eff6ff'
+                    : '#ffffff',
                   border: isSelected
-                    ? '2px solid var(--accent-cyan)'
-                    : '1px solid rgba(255, 255, 255, 0.08)',
-                  color: isSelected ? '#ffffff' : 'var(--text-primary)',
+                    ? '2px solid #2563eb'
+                    : '1px solid #e2e8f0',
+                  color: isSelected ? '#1e3a8a' : '#0f172a',
                   cursor: isSubmitting ? 'not-allowed' : 'pointer',
                   textAlign: 'left',
                   transition: 'all 0.15s ease',
@@ -328,8 +328,8 @@ export function AssessmentTestRunner({
                     width: '32px',
                     height: '32px',
                     borderRadius: '8px',
-                    backgroundColor: isSelected ? 'var(--accent-cyan)' : 'rgba(255, 255, 255, 0.08)',
-                    color: isSelected ? '#0f172a' : 'var(--text-secondary)',
+                    backgroundColor: isSelected ? '#2563eb' : '#f1f5f9',
+                    color: isSelected ? '#ffffff' : '#475569',
                     fontWeight: 700,
                     marginRight: '1rem',
                     flexShrink: 0,
@@ -350,7 +350,7 @@ export function AssessmentTestRunner({
             justifyContent: 'space-between',
             alignItems: 'center',
             paddingTop: '1.25rem',
-            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+            borderTop: '1px solid #f1f5f9',
           }}
         >
           <button
@@ -419,20 +419,20 @@ export function AssessmentTestRunner({
                   height: '38px',
                   borderRadius: '8px',
                   border: isCurrent
-                    ? '2px solid var(--accent-cyan)'
+                    ? '2px solid #2563eb'
                     : isAnswered
-                    ? '1px solid rgba(16, 185, 129, 0.4)'
-                    : '1px solid rgba(255, 255, 255, 0.1)',
+                    ? '1px solid #a7f3d0'
+                    : '1px solid #e2e8f0',
                   backgroundColor: isCurrent
-                    ? 'rgba(56, 189, 248, 0.2)'
+                    ? '#eff6ff'
                     : isAnswered
-                    ? 'rgba(16, 185, 129, 0.15)'
-                    : 'rgba(255, 255, 255, 0.03)',
+                    ? '#ecfdf5'
+                    : '#ffffff',
                   color: isCurrent
-                    ? 'var(--accent-cyan)'
+                    ? '#2563eb'
                     : isAnswered
-                    ? 'var(--accent-emerald)'
-                    : 'var(--text-muted)',
+                    ? '#059669'
+                    : '#64748b',
                   fontWeight: isCurrent || isAnswered ? 700 : 500,
                   fontSize: '0.9rem',
                   cursor: 'pointer',
@@ -452,7 +452,7 @@ export function AssessmentTestRunner({
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.75)',
+            backgroundColor: 'rgba(15, 23, 42, 0.45)',
             backdropFilter: 'blur(4px)',
             display: 'flex',
             alignItems: 'center',
@@ -463,13 +463,13 @@ export function AssessmentTestRunner({
         >
           <div
             style={{
-              backgroundColor: 'var(--bg-secondary)',
-              border: '1px solid var(--border-color)',
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: '16px',
               maxWidth: '480px',
               width: '100%',
               padding: '2rem',
-              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.5)',
+              boxShadow: '0 20px 40px rgba(15, 23, 42, 0.15)',
             }}
           >
             <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
@@ -494,9 +494,9 @@ export function AssessmentTestRunner({
                 style={{
                   padding: '0.75rem',
                   borderRadius: '8px',
-                  backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                  border: '1px solid rgba(239, 68, 68, 0.3)',
-                  color: '#f87171',
+                  backgroundColor: '#fef2f2',
+                  border: '1px solid #fecaca',
+                  color: '#b91c1c',
                   fontSize: '0.9rem',
                   marginBottom: '1.25rem',
                 }}

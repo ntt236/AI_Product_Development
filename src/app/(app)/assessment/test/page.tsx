@@ -3,9 +3,11 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { startOrResumePlacementAction } from '@/modules/assessment/actions';
 import { AssessmentTestRunner } from '@/modules/assessment/components/test-runner';
+import { Button } from '@/components/ui/button';
+import { Target, ArrowLeft } from 'lucide-react';
 
 export const metadata = {
-  title: 'Làm bài kiểm tra đầu vào — Placement Assessment',
+  title: 'Làm bài kiểm tra đầu vào — EngRise',
   description: 'Đang làm bài kiểm tra đánh giá trình độ tiếng Anh',
 };
 
@@ -23,45 +25,40 @@ export default async function AssessmentTestPage() {
 
   if (!response.success || !response.attemptId || !response.questions) {
     return (
-      <div className="container" style={{ textAlign: 'center', paddingTop: '5rem' }}>
-        <h2 style={{ color: '#ef4444', marginBottom: '1rem' }}>Không thể tải bài kiểm tra</h2>
-        <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
+      <main className="mx-auto max-w-2xl px-4 py-16 text-center space-y-4">
+        <h2 className="text-xl font-bold text-red-700">Không thể tải bài kiểm tra</h2>
+        <p className="text-sm text-slate-600">
           {response.error || 'Đã xảy ra lỗi không xác định. Vui lòng thử lại sau.'}
         </p>
-        <Link href="/assessment" className="btn btn-secondary">
-          ← Quay lại trang giới thiệu
-        </Link>
-      </div>
+        <Button asChild variant="outline">
+          <Link href="/assessment">
+            <ArrowLeft className="h-4 w-4" />
+            <span>Quay lại trang giới thiệu</span>
+          </Link>
+        </Button>
+      </main>
     );
   }
 
   return (
-    <div>
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
       {/* Test Page Top Header */}
-      <header
-        style={{
-          borderBottom: '1px solid var(--border-color)',
-          backgroundColor: 'var(--bg-secondary)',
-          padding: '0.85rem 1.5rem',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <span style={{ fontSize: '1.25rem' }}>🎯</span>
-          <span style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text-primary)' }}>
-            Placement Test — Đánh giá năng lực tiếng Anh
+      <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md px-4 sm:px-6 h-14 flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
+            <Target className="h-4 w-4" />
+          </div>
+          <span className="font-bold text-sm sm:text-base text-slate-900">
+            Kiểm tra trình độ đầu vào (CEFR)
           </span>
         </div>
 
-        <Link
-          href="/dashboard"
-          className="btn btn-secondary btn-sm"
-          style={{ fontSize: '0.8rem', padding: '0.35rem 0.75rem' }}
-        >
-          Tạm dừng &amp; Về Dashboard
-        </Link>
+        <Button asChild variant="outline" size="sm">
+          <Link href="/dashboard">
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Tạm dừng &amp; Về Tổng quan</span>
+          </Link>
+        </Button>
       </header>
 
       {/* Interactive Test Runner */}

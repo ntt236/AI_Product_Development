@@ -2,56 +2,52 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { getDetailedAssessmentResult } from '@/modules/assessment/services';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
 import type { AssessmentSkill } from '@/modules/assessment/types';
+import { ArrowLeft, ArrowRight, CheckCircle2, XCircle, RotateCcw, Lightbulb } from 'lucide-react';
 
 interface PageProps {
   params: Promise<{ attemptId: string }>;
 }
 
-const CEFR_DESCRIPTIONS: Record<string, { label: string; desc: string; color: string }> = {
+const CEFR_DESCRIPTIONS: Record<string, { label: string; desc: string }> = {
   pre_a1: {
     label: 'Pre-A1 (Mới bắt đầu / Mất gốc)',
     desc: 'Cần củng cố từ vựng cơ bản và các cấu trúc câu đơn giản nhất.',
-    color: '#94a3b8',
   },
   a1: {
     label: 'A1 (Sơ cấp cơ bản)',
     desc: 'Hiểu các từ ngữ thông dụng và ngữ cảnh giao tiếp cực kỳ quen thuộc.',
-    color: '#38bdf8',
   },
   a2: {
     label: 'A2 (Sơ trung cấp)',
     desc: 'Giao tiếp trong các tình huống đơn giản hàng ngày và hiểu thông tin cơ bản.',
-    color: '#3b82f6',
   },
   b1: {
     label: 'B1 (Trung cấp độc lập)',
     desc: 'Tự tin xử lý tình huống du lịch, công việc thường nhật và diễn đạt ý kiến cá nhân.',
-    color: '#10b981',
   },
   b2: {
     label: 'B2 (Trung cao cấp)',
     desc: 'Hiểu các văn bản phức tạp, nắm bắt ý trừu tượng và phản xạ giao tiếp trôi chảy.',
-    color: '#f59e0b',
   },
   c1: {
     label: 'C1 (Cao cấp)',
     desc: 'Sử dụng ngôn ngữ linh hoạt cho các mục đích xã hội, học thuật và chuyên môn.',
-    color: '#8b5cf6',
   },
   c2: {
     label: 'C2 (Thành thạo chuyên sâu)',
     desc: 'Làm chủ ngôn ngữ toàn diện như người bản ngữ có học thức.',
-    color: '#ec4899',
   },
 };
 
 export async function generateMetadata({ params }: PageProps) {
   const { attemptId } = await params;
   return {
-    title: `Kết quả đánh giá — ${attemptId.slice(0, 8)}`,
+    title: `Kết quả đánh giá — ${attemptId.slice(0, 8)} | EngRise`,
     description: 'Báo cáo chi tiết kết quả bài kiểm tra đánh giá năng lực tiếng Anh',
   };
 }
@@ -71,356 +67,292 @@ export default async function AssessmentResultPage({ params }: PageProps) {
 
   if (!result || !attempt) {
     return (
-      <div className="container" style={{ textAlign: 'center', paddingTop: '5rem' }}>
-        <h2 style={{ color: '#ef4444', marginBottom: '1rem' }}>Không tìm thấy kết quả bài thi</h2>
-        <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
+      <main className="mx-auto max-w-3xl px-4 py-16 text-center space-y-4">
+        <h2 className="text-xl font-bold text-red-700">Không tìm thấy kết quả bài thi</h2>
+        <p className="text-sm text-slate-600">
           Lượt làm bài này chưa được nộp hoặc bạn không có quyền xem kết quả.
         </p>
-        <Link href="/dashboard" className="btn btn-secondary">
-          ← Quay lại Dashboard
-        </Link>
-      </div>
+        <Button asChild variant="outline">
+          <Link href="/dashboard">
+            <ArrowLeft className="h-4 w-4" />
+            <span>Quay lại Tổng quan</span>
+          </Link>
+        </Button>
+      </main>
     );
   }
 
   const levelInfo = CEFR_DESCRIPTIONS[result.overall_level] || {
     label: result.overall_level.toUpperCase(),
     desc: 'Trình độ tiếng Anh ước tính của bạn.',
-    color: 'var(--accent-cyan)',
   };
 
   const skillsList: AssessmentSkill[] = ['vocabulary', 'grammar', 'reading', 'listening'];
 
   return (
-    <div className="container" style={{ maxWidth: '1000px', paddingBottom: '5rem' }}>
-      {/* Top Navbar */}
-      <header className="navbar" style={{ marginBottom: '2rem' }}>
-        <Link href="/dashboard" className="nav-brand">
-          <span>🌱</span>
-          <span>AI English Platform</span>
-        </Link>
-        <div className="nav-user">
-          <Link href="/dashboard" className="btn btn-secondary btn-sm">
-            ← Về Dashboard
+    <main className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-7 pb-16 space-y-8">
+      <div className="flex items-center justify-between gap-3">
+        <Button asChild variant="outline" size="sm">
+          <Link href="/dashboard">
+            <ArrowLeft className="h-4 w-4" />
+            <span>Về Tổng quan</span>
           </Link>
-        </div>
-      </header>
+        </Button>
+        <Button asChild variant="outline" size="sm">
+          <Link href="/assessment/test">
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>Làm lại bài đánh giá</span>
+          </Link>
+        </Button>
+      </div>
 
       {/* Main Hero Score Banner */}
-      <div
-        className="card"
-        style={{
-          background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%)',
-          border: '1px solid rgba(56, 189, 248, 0.3)',
-          borderRadius: '16px',
-          padding: '2.5rem',
-          marginBottom: '2.5rem',
-          textAlign: 'center',
-          boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
-        }}
-      >
-        <div className="hero-badge" style={{ margin: '0 auto 1rem' }}>
-          <span>🎉</span>
-          <span>Đánh giá hoàn tất</span>
-        </div>
+      <Card className="p-6 sm:p-8 text-center">
+        <div className="space-y-3">
+          <Badge variant="success">Đánh giá hoàn tất</Badge>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
+            Trình độ ước tính của bạn
+          </h1>
 
-        <h1 style={{ fontSize: '1.75rem', fontWeight: 700, marginBottom: '0.5rem', color: '#ffffff' }}>
-          Trình độ ước tính của bạn
-        </h1>
+          <div className="py-2">
+            <span className="inline-block text-4xl sm:text-5xl font-black tracking-wide text-[#2563EB] px-6 py-2.5 rounded-2xl bg-blue-50 border border-blue-200/80">
+              {result.overall_level.toUpperCase()}
+            </span>
+            <p className="text-base font-bold text-slate-900 mt-3">{levelInfo.label}</p>
+            <p className="text-sm text-slate-600 max-w-xl mx-auto mt-1">{levelInfo.desc}</p>
+          </div>
 
-        {/* Big CEFR Level Badge */}
-        <div style={{ margin: '1.25rem 0' }}>
-          <span
-            style={{
-              display: 'inline-block',
-              fontSize: '3.5rem',
-              fontWeight: 900,
-              letterSpacing: '0.05em',
-              color: levelInfo.color,
-              textShadow: `0 0 30px ${levelInfo.color}66`,
-              padding: '0.5rem 2rem',
-              borderRadius: '12px',
-              backgroundColor: 'rgba(255, 255, 255, 0.05)',
-              border: `2px solid ${levelInfo.color}44`,
-            }}
-          >
-            {result.overall_level.toUpperCase()}
-          </span>
-          <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#f1f5f9', marginTop: '0.5rem' }}>
-            {levelInfo.label}
-          </div>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '560px', margin: '0.5rem auto 0', fontSize: '0.95rem' }}>
-            {levelInfo.desc}
-          </p>
-        </div>
-
-        {/* Quick Stats Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            gap: '1rem',
-            marginTop: '2rem',
-            paddingTop: '1.5rem',
-            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-          }}
-        >
-          <div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>SỐ CÂU ĐÚNG</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--accent-emerald)' }}>
-              {result.correct_answers} / {result.total_questions}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 mt-4 border-t border-slate-100">
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Số câu đúng
+              </div>
+              <div className="text-xl font-extrabold text-[#059669] mt-1">
+                {result.correct_answers} / {result.total_questions}
+              </div>
             </div>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>ĐỘ CHÍNH XÁC</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--accent-cyan)' }}>
-              {Math.round(result.accuracy * 100)}%
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Độ chính xác
+              </div>
+              <div className="text-xl font-extrabold text-[#2563EB] mt-1">
+                {Math.round(result.accuracy * 100)}%
+              </div>
             </div>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>ĐIỂM TỔNG</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#ffffff' }}>
-              {result.total_score} / {result.max_score}
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Điểm tổng
+              </div>
+              <div className="text-xl font-extrabold text-slate-900 mt-1">
+                {result.total_score} / {result.max_score}
+              </div>
             </div>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>NGÀY HOÀN THÀNH</div>
-            <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
-              {new Date(result.created_at).toLocaleDateString('vi-VN')}
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Ngày hoàn thành
+              </div>
+              <div className="text-base font-bold text-slate-700 mt-1.5">
+                {new Date(result.created_at).toLocaleDateString('vi-VN')}
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </Card>
 
       {/* Skill Breakdown Grid */}
-      <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>
-        📊 Năng lực theo từng kỹ năng
-      </h2>
+      <section className="space-y-4">
+        <h2 className="text-lg font-bold text-slate-900">Năng lực theo từng kỹ năng</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {skillsList.map((skillKey) => {
+            const s = result.skill_scores[skillKey];
+            if (!s) return null;
+            const pct = Math.round(s.accuracy * 100);
 
-      <div className="grid" style={{ marginBottom: '2.5rem' }}>
-        {skillsList.map((skillKey) => {
-          const s = result.skill_scores[skillKey];
-          if (!s) return null;
-          const pct = Math.round(s.accuracy * 100);
-
-          return (
-            <Card key={skillKey} title={s.title}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                  Đúng {s.correctCount}/{s.totalQuestions} câu
-                </span>
-                <Badge variant={pct >= 70 ? 'success' : pct >= 50 ? 'info' : 'warning'}>
-                  Cấp độ {s.estimatedLevel.toUpperCase()}
-                </Badge>
-              </div>
-
-              {/* Progress bar */}
-              <div
-                style={{
-                  width: '100%',
-                  height: '10px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                  borderRadius: '999px',
-                  overflow: 'hidden',
-                  marginBottom: '0.5rem',
-                }}
-              >
-                <div
-                  style={{
-                    width: `${pct}%`,
-                    height: '100%',
-                    backgroundColor: pct >= 70 ? 'var(--accent-emerald)' : pct >= 50 ? 'var(--accent-cyan)' : 'var(--accent-amber)',
-                    borderRadius: '999px',
-                  }}
-                />
-              </div>
-
-              <div style={{ textAlign: 'right', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                {pct}%
-              </div>
-            </Card>
-          );
-        })}
-      </div>
+            return (
+              <Card key={skillKey}>
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <CardTitle className="text-base">{s.title}</CardTitle>
+                    <Badge variant={pct >= 70 ? 'success' : pct >= 50 ? 'default' : 'warning'}>
+                      Cấp độ {s.estimatedLevel.toUpperCase()}
+                    </Badge>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-2.5">
+                  <div className="flex items-center justify-between text-xs text-slate-600">
+                    <span>
+                      Đúng {s.correctCount}/{s.totalQuestions} câu
+                    </span>
+                    <span className="font-bold text-slate-900">{pct}%</span>
+                  </div>
+                  <Progress
+                    value={pct}
+                    max={100}
+                    indicatorClassName={
+                      pct >= 70 ? 'bg-[#059669]' : pct >= 50 ? 'bg-[#2563EB]' : 'bg-[#EA580C]'
+                    }
+                  />
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Strengths & Weaknesses */}
-      <div className="grid" style={{ marginBottom: '2.5rem' }}>
-        <Card title="💪 Điểm mạnh nổi bật">
-          <ul style={{ paddingLeft: '1.25rem', color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.8 }}>
-            {result.strengths.map((st, i) => (
-              <li key={i} style={{ color: 'var(--accent-emerald)' }}>
-                <span style={{ color: 'var(--text-primary)' }}>{st}</span>
-              </li>
-            ))}
-          </ul>
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base text-[#059669]">Điểm mạnh nổi bật</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+              {result.strengths.map((st, i) => (
+                <li key={i}>{st}</li>
+              ))}
+            </ul>
+          </CardContent>
         </Card>
 
-        <Card title="🎯 Điểm cần ưu tiên cải thiện">
-          <ul style={{ paddingLeft: '1.25rem', color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.8 }}>
-            {result.weaknesses.map((w, i) => (
-              <li key={i} style={{ color: 'var(--accent-amber)' }}>
-                <span style={{ color: 'var(--text-primary)' }}>{w}</span>
-              </li>
-            ))}
-          </ul>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base text-[#EA580C]">Điểm cần ưu tiên cải thiện</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+              {result.weaknesses.map((w, i) => (
+                <li key={i}>{w}</li>
+              ))}
+            </ul>
+          </CardContent>
         </Card>
-      </div>
+      </section>
 
-      {/* Next Steps / Phase 3 Integration Card */}
-      <div
-        className="loop-banner"
-        style={{
-          borderRadius: '16px',
-          padding: '2rem',
-          marginBottom: '3rem',
-          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 78, 59, 0.2) 100%)',
-          border: '1px solid rgba(16, 185, 129, 0.3)',
-        }}
-      >
-        <h3 className="loop-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span>🚀</span>
-          <span>Khuyến nghị tiếp theo cho Lộ trình học (Phase 3)</span>
-        </h3>
-        <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem', fontSize: '0.95rem' }}>
-          Hồ sơ năng lực của bạn đã được lưu vào hệ thống (`profiles.estimated_level = {result.overall_level.toUpperCase()}`).
-          Ở Phase 3, hệ thống sẽ tự động tổng hợp mục tiêu từ Onboarding cùng kết quả bài kiểm tra này để sinh ra <strong>Lộ trình học thích ứng (Adaptive Learning Path)</strong> và kế hoạch hàng ngày (Daily Plan).
-        </p>
+      {/* Next Step Banner */}
+      <Card className="border-emerald-200 bg-[#ECFDF5]/60">
+        <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="text-base font-bold text-emerald-950">
+              Đã cập nhật trình độ CEFR {result.overall_level.toUpperCase()} vào hồ sơ học tập
+            </h3>
+            <p className="text-sm text-emerald-900/80">
+              Chuyển sang Lộ trình 3 Milestones để khởi tạo hoặc cập nhật kế hoạch học phù hợp với năng lực vừa đo.
+            </p>
+          </div>
+          <Button asChild className="shrink-0">
+            <Link href="/learning-path">
+              <span>Mở lộ trình học</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </CardContent>
+      </Card>
 
-        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-          <Link href="/dashboard" className="btn btn-primary">
-            Quay lại Dashboard học tập
-          </Link>
-          <Link href="/assessment/test" className="btn btn-secondary">
-            Làm lại bài kiểm tra
-          </Link>
-        </div>
-      </div>
+      {/* Detailed Question Review */}
+      <section className="space-y-4">
+        <h2 className="text-lg font-bold text-slate-900">
+          Xem lại chi tiết từng câu hỏi &amp; giải thích đáp án
+        </h2>
 
-      {/* Detailed Question Review & Explanations Accordion */}
-      <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>
-        🔍 Xem lại chi tiết từng câu hỏi &amp; Giải thích đáp án
-      </h2>
-
-      <div style={{ display: 'grid', gap: '1.25rem' }}>
-        {reviews.map((rev, idx) => {
-          return (
-            <div
+        <div className="space-y-4">
+          {reviews.map((rev, idx) => (
+            <Card
               key={rev.question.id}
-              className="card"
-              style={{
-                padding: '1.5rem',
-                borderLeft: rev.isCorrect
-                  ? '4px solid var(--accent-emerald)'
-                  : '4px solid #ef4444',
-              }}
+              className={`border-l-4 ${
+                rev.isCorrect ? 'border-l-[#059669]' : 'border-l-red-500'
+              }`}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>Câu {idx + 1}</span>
-                  <Badge variant={rev.isCorrect ? 'success' : 'warning'}>
-                    {rev.isCorrect ? '✓ Chính xác' : '✗ Chưa đúng'}
-                  </Badge>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                    [{rev.question.skill.toUpperCase()}] Cấp độ {rev.question.level.toUpperCase()}
-                  </span>
-                </div>
-
-                <div style={{ fontSize: '0.85rem' }}>
-                  Bạn chọn:{' '}
-                  <strong style={{ color: rev.isCorrect ? 'var(--accent-emerald)' : '#ef4444' }}>
-                    {rev.selectedOptionId || 'Chưa trả lời'}
-                  </strong>
-                  {' | '}Đáp án đúng:{' '}
-                  <strong style={{ color: 'var(--accent-emerald)' }}>{rev.correctOptionId}</strong>
-                </div>
-              </div>
-
-              {rev.question.context_text && (
-                <div
-                  style={{
-                    padding: '0.75rem 1rem',
-                    borderRadius: '8px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                    marginBottom: '1rem',
-                    fontSize: '0.9rem',
-                    color: 'var(--text-secondary)',
-                    whiteSpace: 'pre-line',
-                  }}
-                >
-                  {rev.question.context_text}
-                </div>
-              )}
-
-              <p style={{ fontWeight: 600, marginBottom: '1rem', color: 'var(--text-primary)' }}>
-                {rev.question.prompt}
-              </p>
-
-              {/* Options display */}
-              <div style={{ display: 'grid', gap: '0.5rem', marginBottom: '1rem' }}>
-                {rev.question.options.map((opt) => {
-                  const isUserPick = rev.selectedOptionId === opt.id;
-                  const isCorrectPick = rev.correctOptionId === opt.id;
-
-                  let optBg = 'rgba(255, 255, 255, 0.02)';
-                  let optBorder = '1px solid rgba(255, 255, 255, 0.06)';
-                  if (isCorrectPick) {
-                    optBg = 'rgba(16, 185, 129, 0.15)';
-                    optBorder = '1px solid rgba(16, 185, 129, 0.4)';
-                  } else if (isUserPick && !rev.isCorrect) {
-                    optBg = 'rgba(239, 68, 68, 0.15)';
-                    optBorder = '1px solid rgba(239, 68, 68, 0.4)';
-                  }
-
-                  return (
-                    <div
-                      key={opt.id}
-                      style={{
-                        padding: '0.65rem 1rem',
-                        borderRadius: '8px',
-                        background: optBg,
-                        border: optBorder,
-                        fontSize: '0.9rem',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.75rem',
-                      }}
-                    >
-                      <strong style={{ color: isCorrectPick ? 'var(--accent-emerald)' : isUserPick ? '#ef4444' : 'var(--text-muted)' }}>
-                        {opt.id}.
-                      </strong>
-                      <span style={{ color: '#e2e8f0' }}>{opt.text}</span>
-                      {isCorrectPick && (
-                        <span style={{ marginLeft: 'auto', fontSize: '0.8rem', color: 'var(--accent-emerald)', fontWeight: 600 }}>
-                          Đáp án đúng
-                        </span>
+              <CardContent className="p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-bold text-sm text-slate-900">Câu {idx + 1}</span>
+                    <Badge variant={rev.isCorrect ? 'success' : 'destructive'}>
+                      {rev.isCorrect ? (
+                        <>
+                          <CheckCircle2 className="h-3.5 w-3.5" /> Chính xác
+                        </>
+                      ) : (
+                        <>
+                          <XCircle className="h-3.5 w-3.5" /> Chưa đúng
+                        </>
                       )}
-                      {isUserPick && !isCorrectPick && (
-                        <span style={{ marginLeft: 'auto', fontSize: '0.8rem', color: '#ef4444', fontWeight: 600 }}>
-                          Lựa chọn của bạn
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                    </Badge>
+                    <span className="text-xs text-slate-500 font-medium">
+                      [{rev.question.skill.toUpperCase()}] {rev.question.level.toUpperCase()}
+                    </span>
+                  </div>
 
-              {/* Detailed Explanation */}
-              <div
-                style={{
-                  padding: '0.85rem 1rem',
-                  borderRadius: '8px',
-                  backgroundColor: 'rgba(56, 189, 248, 0.06)',
-                  border: '1px solid rgba(56, 189, 248, 0.2)',
-                  fontSize: '0.9rem',
-                  color: '#bae6fd',
-                }}
-              >
-                💡 <strong>Giải thích chi tiết:</strong> {rev.explanation}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
+                  <div className="text-xs text-slate-600">
+                    Bạn chọn:{' '}
+                    <strong className={rev.isCorrect ? 'text-[#059669]' : 'text-red-600'}>
+                      {rev.selectedOptionId || 'Chưa trả lời'}
+                    </strong>
+                    {' · '}Đáp án đúng:{' '}
+                    <strong className="text-[#059669]">{rev.correctOptionId}</strong>
+                  </div>
+                </div>
+
+                {rev.question.context_text && (
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700 whitespace-pre-line">
+                    {rev.question.context_text}
+                  </div>
+                )}
+
+                <p className="font-semibold text-sm sm:text-base text-slate-900">
+                  {rev.question.prompt}
+                </p>
+
+                <div className="space-y-2">
+                  {rev.question.options.map((opt) => {
+                    const isUserPick = rev.selectedOptionId === opt.id;
+                    const isCorrectPick = rev.correctOptionId === opt.id;
+
+                    return (
+                      <div
+                        key={opt.id}
+                        className={`px-3.5 py-2.5 rounded-xl border text-sm flex items-center gap-3 ${
+                          isCorrectPick
+                            ? 'bg-[#ECFDF5] border-emerald-300 text-emerald-950'
+                            : isUserPick && !rev.isCorrect
+                            ? 'bg-red-50 border-red-200 text-red-900'
+                            : 'bg-white border-slate-200/80 text-slate-700'
+                        }`}
+                      >
+                        <strong
+                          className={
+                            isCorrectPick
+                              ? 'text-[#059669]'
+                              : isUserPick
+                              ? 'text-red-600'
+                              : 'text-slate-400'
+                          }
+                        >
+                          {opt.id}.
+                        </strong>
+                        <span className="flex-1">{opt.text}</span>
+                        {isCorrectPick && (
+                          <span className="text-xs font-semibold text-[#059669]">Đáp án đúng</span>
+                        )}
+                        {isUserPick && !isCorrectPick && (
+                          <span className="text-xs font-semibold text-red-600">Lựa chọn của bạn</span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5">
+                  <Lightbulb className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-slate-900">Giải thích: </strong>
+                    {rev.explanation}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
