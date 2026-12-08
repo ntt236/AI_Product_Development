@@ -49,7 +49,7 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
           title: 'Part 1: Photographs',
           section: 'Listening',
           icon: Headphones,
-          color: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
+          color: 'text-[#2563EB] bg-blue-50 border-blue-200',
           desc: 'Quan sát hình ảnh và nghe 4 câu miêu tả để chọn câu mô tả đúng nhất.',
         };
       case 2:
@@ -57,7 +57,7 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
           title: 'Part 2: Question-Response',
           section: 'Listening',
           icon: Headphones,
-          color: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
+          color: 'text-[#2563EB] bg-blue-50 border-blue-200',
           desc: 'Nghe 1 câu hỏi hoặc phát biểu và chọn câu hồi đáp phù hợp nhất trong 3 lựa chọn.',
         };
       case 3:
@@ -65,7 +65,7 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
           title: 'Part 3: Short Conversations',
           section: 'Listening',
           icon: Headphones,
-          color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+          color: 'text-[#2563EB] bg-blue-50 border-blue-200',
           desc: 'Lắng nghe các đoạn đối thoại giữa 2–3 người và trả lời các câu hỏi liên quan.',
         };
       case 4:
@@ -73,7 +73,7 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
           title: 'Part 4: Short Talks',
           section: 'Listening',
           icon: Headphones,
-          color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+          color: 'text-[#2563EB] bg-blue-50 border-blue-200',
           desc: 'Nghe các bài phát biểu, thông báo ngắn tại sân bay/công sở và trả lời câu hỏi.',
         };
       case 5:
@@ -81,7 +81,7 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
           title: 'Part 5: Incomplete Sentences',
           section: 'Reading',
           icon: BookOpen,
-          color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+          color: 'text-[#059669] bg-[#ECFDF5] border-emerald-200',
           desc: 'Điền từ thích hợp vào chỗ trống để kiểm tra ngữ pháp và từ vựng công sở.',
         };
       case 6:
@@ -89,7 +89,7 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
           title: 'Part 6: Text Completion',
           section: 'Reading',
           icon: BookOpen,
-          color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+          color: 'text-[#059669] bg-[#ECFDF5] border-emerald-200',
           desc: 'Hoàn thành các chỗ trống trong đoạn văn bản gồm từ loại và câu phù hợp ngữ cảnh.',
         };
       case 7:
@@ -115,10 +115,10 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
     <div className="space-y-8 animate-in fade-in-50 duration-300">
       {/* 1. Hero Banner */}
       <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-r from-card via-card/90 to-background p-6 sm:p-8 shadow-xl">
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-sky-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-blue-50 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#2563EB] border border-blue-200">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Phase 8 — TOEIC Preparation</span>
             </div>
@@ -134,7 +134,7 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
           <div className="flex flex-row md:flex-col items-center justify-between sm:justify-start gap-4 p-4 sm:p-5 rounded-xl bg-background/60 border border-border/80 shadow-md min-w-[220px]">
             <div className="space-y-1">
               <div className="text-xs text-muted-foreground flex items-center gap-1.5 font-medium">
-                <TrendingUp className="w-4 h-4 text-sky-400" />
+                <TrendingUp className="w-4 h-4 text-[#2563EB]" />
                 Mục tiêu điểm số
               </div>
               <div className="text-2xl sm:text-3xl font-black text-foreground">
@@ -145,11 +145,11 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
             {latestAttempt && (
               <div className="border-l md:border-l-0 md:border-t border-border/60 pl-4 md:pl-0 md:pt-3 space-y-1">
                 <div className="text-xs text-muted-foreground font-medium">Điểm thi gần nhất</div>
-                <div className="text-lg font-bold text-sky-400 flex items-center gap-2">
+                <div className="text-lg font-bold text-[#2563EB] flex items-center gap-2">
                   {latestAttempt.score} điểm
                   <Link
                     href={`/toeic/result/${latestAttempt.id}`}
-                    className="text-xs text-sky-400/80 hover:text-sky-300 underline font-normal"
+                    className="text-xs text-[#2563EB]/80 hover:text-[#2563EB] underline font-normal"
                   >
                     Xem lại
                   </Link>
@@ -161,10 +161,10 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
       </div>
 
       {/* 2. Legal Disclaimer Alert */}
-      <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 text-xs text-muted-foreground flex items-start gap-3">
-        <Info className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
+      <div className="rounded-xl border border-blue-200 bg-sky-500/5 p-4 text-xs text-muted-foreground flex items-start gap-3">
+        <Info className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
         <div className="space-y-1 leading-relaxed">
-          <span className="font-semibold text-sky-300">Tuyên bố phương pháp quy đổi điểm:</span> Kết quả điểm số trên EngRise là điểm ước tính dựa trên thang đối chiếu chuẩn ETS (10–990), phục vụ đánh giá năng lực và cá nhân hóa lộ trình học tập nội bộ. EngRise không tuyên bố đây là chứng chỉ TOEIC® chính thức do ETS hoặc IIG cấp.
+          <span className="font-semibold text-[#2563EB]">Tuyên bố phương pháp quy đổi điểm:</span> Kết quả điểm số trên EngRise là điểm ước tính dựa trên thang đối chiếu chuẩn ETS (10–990), phục vụ đánh giá năng lực và cá nhân hóa lộ trình học tập nội bộ. EngRise không tuyên bố đây là chứng chỉ TOEIC® chính thức do ETS hoặc IIG cấp.
         </div>
       </div>
 
@@ -212,7 +212,7 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
       {(filter === 'all' || filter === 'mock') && (
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-lg font-bold text-foreground">
-            <Zap className="w-5 h-5 text-amber-400" />
+            <Zap className="w-5 h-5 text-[#EA580C]" />
             Đề Thi Thử TOEIC (Mock Test)
           </div>
 
@@ -221,21 +221,21 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
             {fullTests.map((test) => (
               <div
                 key={test.id}
-                className="group relative flex flex-col justify-between rounded-xl border border-border/80 bg-card p-6 shadow-md hover:border-sky-500/50 hover:shadow-lg transition-all duration-300"
+                className="group relative flex flex-col justify-between rounded-xl border border-border/80 bg-card p-6 shadow-md hover:border-blue-200 hover:shadow-lg transition-all duration-300"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
-                    <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 font-medium">
+                    <Badge className="bg-[#FFF7ED] text-[#EA580C] border-orange-200 font-medium">
                       Mô phỏng 100% đề thi thật
                     </Badge>
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
-                      <Clock className="w-4 h-4 text-sky-400" />
+                      <Clock className="w-4 h-4 text-[#2563EB]" />
                       {test.timeLimitMinutes} phút
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold text-foreground group-hover:text-sky-400 transition-colors">
+                    <h3 className="text-xl font-bold text-foreground group-hover:text-[#2563EB] transition-colors">
                       {test.title}
                     </h3>
                     <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
@@ -245,15 +245,15 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
 
                   <div className="flex flex-wrap gap-2 pt-2">
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-muted/60 text-xs text-muted-foreground font-medium">
-                      <HelpCircle className="w-3.5 h-3.5 text-sky-400" />
+                      <HelpCircle className="w-3.5 h-3.5 text-[#2563EB]" />
                       {test.totalQuestions} câu hỏi
                     </span>
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-muted/60 text-xs text-muted-foreground font-medium">
-                      <Headphones className="w-3.5 h-3.5 text-sky-400" />
+                      <Headphones className="w-3.5 h-3.5 text-[#2563EB]" />
                       Listening 100 câu
                     </span>
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-muted/60 text-xs text-muted-foreground font-medium">
-                      <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
+                      <BookOpen className="w-3.5 h-3.5 text-[#059669]" />
                       Reading 100 câu
                     </span>
                   </div>
@@ -276,21 +276,21 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
             {miniTests.map((test) => (
               <div
                 key={test.id}
-                className="group relative flex flex-col justify-between rounded-xl border border-border/80 bg-card p-6 shadow-md hover:border-emerald-500/50 hover:shadow-lg transition-all duration-300"
+                className="group relative flex flex-col justify-between rounded-xl border border-border/80 bg-card p-6 shadow-md hover:border-emerald-200 hover:shadow-lg transition-all duration-300"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
-                    <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 font-medium">
+                    <Badge className="bg-[#ECFDF5] text-[#059669] border-emerald-200 font-medium">
                       Đánh giá nhanh 30 phút
                     </Badge>
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
-                      <Clock className="w-4 h-4 text-emerald-400" />
+                      <Clock className="w-4 h-4 text-[#059669]" />
                       {test.timeLimitMinutes} phút
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold text-foreground group-hover:text-emerald-400 transition-colors">
+                    <h3 className="text-xl font-bold text-foreground group-hover:text-[#059669] transition-colors">
                       {test.title}
                     </h3>
                     <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
@@ -300,11 +300,11 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
 
                   <div className="flex flex-wrap gap-2 pt-2">
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-muted/60 text-xs text-muted-foreground font-medium">
-                      <HelpCircle className="w-3.5 h-3.5 text-emerald-400" />
+                      <HelpCircle className="w-3.5 h-3.5 text-[#059669]" />
                       {test.totalQuestions} câu hỏi
                     </span>
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-muted/60 text-xs text-muted-foreground font-medium">
-                      <Layers className="w-3.5 h-3.5 text-emerald-400" />
+                      <Layers className="w-3.5 h-3.5 text-[#059669]" />
                       Đủ 7 Part từ Part 1 đến 7
                     </span>
                   </div>
@@ -330,7 +330,7 @@ export function ToeicHubView({ forms, targetScore, latestAttempt }: ToeicHubView
       {(filter === 'all' || filter === 'parts') && (
         <div className="space-y-4 pt-4">
           <div className="flex items-center gap-2 text-lg font-bold text-foreground">
-            <Layers className="w-5 h-5 text-sky-400" />
+            <Layers className="w-5 h-5 text-[#2563EB]" />
             Luyện Tập Chuyên Sâu Từng Part (Part 1–7)
           </div>
 

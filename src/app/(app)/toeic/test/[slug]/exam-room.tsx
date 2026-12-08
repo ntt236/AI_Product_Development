@@ -177,7 +177,7 @@ export function ExamRoom({
               </h2>
               <div className="text-xs text-muted-foreground flex items-center gap-2">
                 <span>Câu {currentIndex + 1} / {totalQuestions}</span>
-                {isResumed && <span className="text-sky-400 font-medium">(Đang tiếp tục bài thi)</span>}
+                {isResumed && <span className="text-[#2563EB] font-medium">(Đang tiếp tục bài thi)</span>}
               </div>
             </div>
           </div>
@@ -187,11 +187,11 @@ export function ExamRoom({
             <div
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-mono font-bold text-sm border shadow-inner ${
                 isLowTime
-                  ? 'bg-rose-500/10 text-rose-400 border-rose-500/30 animate-pulse'
+                  ? 'bg-red-50 text-red-600 border-red-200 animate-pulse'
                   : 'bg-muted/80 text-foreground border-border/80'
               }`}
             >
-              <Clock className="w-4 h-4 text-sky-400" />
+              <Clock className="w-4 h-4 text-[#2563EB]" />
               <span>{formatTime(timeRemaining)}</span>
             </div>
 
@@ -215,7 +215,7 @@ export function ExamRoom({
             {/* Part Header & Instructions */}
             <div className="flex items-center justify-between border-b border-border/60 pb-3">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                <span className="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-blue-50 text-[#2563EB] border border-blue-200">
                   Part {currentQuestion?.partNumber}
                 </span>
                 <span className="text-xs text-muted-foreground font-medium">
@@ -226,15 +226,15 @@ export function ExamRoom({
               {/* Auto-save status indicator */}
               <div className="text-xs flex items-center gap-1.5">
                 {saveStatus === 'saving' && <span className="text-muted-foreground animate-pulse">Đang lưu...</span>}
-                {saveStatus === 'saved' && <span className="text-emerald-400 flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> Đã lưu</span>}
-                {saveStatus === 'error' && <span className="text-rose-400">Lỗi lưu câu hỏi</span>}
+                {saveStatus === 'saved' && <span className="text-[#059669] flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> Đã lưu</span>}
+                {saveStatus === 'error' && <span className="text-red-600">Lỗi lưu câu hỏi</span>}
               </div>
             </div>
 
             {/* Listening Section: Audio Player */}
             {currentQuestion?.audioUrl && (
-              <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4 space-y-3 shadow-sm">
-                <div className="flex items-center justify-between text-xs text-sky-400 font-semibold">
+              <div className="rounded-xl border border-blue-200 bg-sky-500/5 p-4 space-y-3 shadow-sm">
+                <div className="flex items-center justify-between text-xs text-[#2563EB] font-semibold">
                   <span className="flex items-center gap-1.5">
                     <Headphones className="w-4 h-4" />
                     Audio Đoạn nghe Part {currentQuestion.partNumber}
@@ -249,7 +249,7 @@ export function ExamRoom({
                           if (audioRef.current) audioRef.current.playbackRate = rate;
                         }}
                         className={`px-2 py-0.5 rounded text-xs transition-colors ${
-                          playbackRate === rate ? 'bg-sky-500 text-slate-950 font-bold' : 'bg-muted/60 text-muted-foreground hover:bg-muted'
+                          playbackRate === rate ? 'bg-[#2563EB] text-white font-bold' : 'bg-muted/60 text-muted-foreground hover:bg-muted'
                         }`}
                       >
                         {rate}x
@@ -284,8 +284,8 @@ export function ExamRoom({
 
             {/* Reading Context Passage (Parts 6 & 7) */}
             {currentQuestion?.contextText && (
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5 space-y-2 shadow-sm">
-                <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-500/5 p-5 space-y-2 shadow-sm">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#059669] uppercase tracking-wider">
                   <BookOpen className="w-4 h-4" />
                   Văn bản đọc hiểu (Reading Passage)
                 </div>
@@ -298,7 +298,7 @@ export function ExamRoom({
             {/* Question Prompt */}
             <div className="space-y-4">
               <div className="text-base sm:text-lg font-bold text-foreground leading-relaxed">
-                <span className="text-sky-400 font-mono mr-2">#{currentQuestion?.questionNumber}.</span>
+                <span className="text-[#2563EB] font-mono mr-2">#{currentQuestion?.questionNumber}.</span>
                 {currentQuestion?.prompt}
               </div>
 
@@ -312,14 +312,14 @@ export function ExamRoom({
                       onClick={() => handleSelectOption(option.id)}
                       className={`w-full text-left p-4 rounded-xl border transition-all flex items-start gap-3.5 ${
                         isSelected
-                          ? 'border-sky-500 bg-sky-500/10 shadow-sm ring-1 ring-sky-500/50'
+                          ? 'border-sky-500 bg-blue-50 shadow-sm ring-1 ring-sky-500/50'
                           : 'border-border/80 bg-card hover:bg-muted/50 hover:border-border'
                       }`}
                     >
                       <span
                         className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 border ${
                           isSelected
-                            ? 'bg-sky-500 text-slate-950 border-sky-500'
+                            ? 'bg-[#2563EB] text-white border-sky-500'
                             : 'border-muted-foreground/40 text-muted-foreground'
                         }`}
                       >
@@ -341,7 +341,7 @@ export function ExamRoom({
               onClick={() => handleToggleFlag(currentQuestion.id)}
               className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all ${
                 flagged.has(currentQuestion?.id)
-                  ? 'border-amber-500/50 bg-amber-500/10 text-amber-400'
+                  ? 'border-orange-200 bg-[#FFF7ED] text-[#EA580C]'
                   : 'border-border/80 bg-card text-muted-foreground hover:bg-muted'
               }`}
             >
@@ -375,7 +375,7 @@ export function ExamRoom({
           <div className="space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-border/60">
               <div className="flex items-center gap-2 font-bold text-sm text-foreground">
-                <Layers className="w-4 h-4 text-sky-400" />
+                <Layers className="w-4 h-4 text-[#2563EB]" />
                 Bảng Câu Hỏi ({totalQuestions})
               </div>
               <div className="text-xs text-muted-foreground font-mono">
@@ -390,7 +390,7 @@ export function ExamRoom({
                 <span>Đã làm ({answeredCount})</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded border border-amber-500 bg-amber-500/20" />
+                <span className="w-3 h-3 rounded border border-amber-500 bg-[#FFF7ED]" />
                 <span>Đánh dấu ({flaggedCount})</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -424,11 +424,11 @@ export function ExamRoom({
                         }
                         if (isAnswered) {
                           btnClass = isCurrent
-                            ? 'bg-sky-500 text-slate-950 ring-2 ring-sky-400 font-bold'
-                            : 'bg-sky-500/20 text-sky-400 border-sky-500/40 font-semibold';
+                            ? 'bg-[#2563EB] text-white ring-2 ring-sky-400 font-bold'
+                            : 'bg-blue-50 text-[#2563EB] border-blue-200 font-semibold';
                         }
                         if (isFlagged) {
-                          btnClass = `${btnClass} border-amber-500 text-amber-400 font-bold`;
+                          btnClass = `${btnClass} border-amber-500 text-[#EA580C] font-bold`;
                         }
 
                         return (
@@ -466,10 +466,10 @@ export function ExamRoom({
 
       {/* 3. Submit Confirmation Modal */}
       {showSubmitModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 animate-in fade-in-50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-50 backdrop-blur-sm p-4 animate-in fade-in-50">
           <div className="bg-card border border-border/80 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+              <div className="p-3 rounded-xl bg-blue-50 text-[#2563EB] border border-blue-200">
                 <AlertTriangle className="w-6 h-6" />
               </div>
               <div>
@@ -485,22 +485,22 @@ export function ExamRoom({
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Số câu chưa trả lời:</span>
-                <span className={`font-bold ${totalQuestions - answeredCount > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                <span className={`font-bold ${totalQuestions - answeredCount > 0 ? 'text-[#EA580C]' : 'text-[#059669]'}`}>
                   {totalQuestions - answeredCount} câu
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Số câu đánh dấu xem lại:</span>
-                <span className="font-bold text-amber-400">{flaggedCount} câu</span>
+                <span className="font-bold text-[#EA580C]">{flaggedCount} câu</span>
               </div>
               <div className="flex justify-between pt-2 border-t border-border/40">
                 <span className="text-muted-foreground">Thời gian còn lại:</span>
-                <span className="font-mono font-bold text-sky-400">{formatTime(timeRemaining)}</span>
+                <span className="font-mono font-bold text-[#2563EB]">{formatTime(timeRemaining)}</span>
               </div>
             </div>
 
             {submitError && (
-              <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs text-rose-400">
+              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-600">
                 {submitError}
               </div>
             )}

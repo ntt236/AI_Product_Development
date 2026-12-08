@@ -114,11 +114,11 @@ export function ResultView({ resultView }: ResultViewProps) {
     <div className="space-y-8 animate-in fade-in-50 duration-300">
       {/* 1. Hero Scorecard Card */}
       <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-br from-card via-card/90 to-background p-6 sm:p-8 shadow-2xl">
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-sky-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-blue-50 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#2563EB] border border-blue-200">
               <Award className="w-3.5 h-3.5" />
               <span>Bảng Điểm TOEIC Ước Tính</span>
             </div>
@@ -127,12 +127,12 @@ export function ResultView({ resultView }: ResultViewProps) {
             </h1>
             <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-muted-foreground pt-1">
               <span className="flex items-center gap-1.5 font-medium">
-                <Clock className="w-4 h-4 text-sky-400" />
+                <Clock className="w-4 h-4 text-[#2563EB]" />
                 Thời gian làm bài: {formatMinutes(attempt.timeSpentSeconds)}
               </span>
               <span>•</span>
               <span className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <CheckCircle2 className="w-4 h-4 text-[#059669]" />
                 {correctCount} / {totalQuestions} câu đúng ({accuracy}%)
               </span>
             </div>
@@ -140,7 +140,7 @@ export function ResultView({ resultView }: ResultViewProps) {
 
           {/* Scaled Score Showcase */}
           <div className="flex items-center justify-center">
-            <div className="flex flex-col items-center justify-center p-6 sm:p-8 rounded-2xl bg-background/80 border border-sky-500/30 shadow-xl min-w-[240px] text-center">
+            <div className="flex flex-col items-center justify-center p-6 sm:p-8 rounded-2xl bg-background/80 border border-blue-200 shadow-xl min-w-[240px] text-center">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Tổng Điểm Dự Phóng (Scaled Score)
               </span>
@@ -153,10 +153,10 @@ export function ResultView({ resultView }: ResultViewProps) {
               <div className="grid grid-cols-2 gap-4 w-full pt-4 mt-4 border-t border-border/60">
                 <div className="space-y-0.5">
                   <div className="text-[11px] text-muted-foreground flex items-center justify-center gap-1">
-                    <Headphones className="w-3 h-3 text-sky-400" />
+                    <Headphones className="w-3 h-3 text-[#2563EB]" />
                     Listening
                   </div>
-                  <div className="text-lg font-black text-sky-400">
+                  <div className="text-lg font-black text-[#2563EB]">
                     {attempt.estimatedListeningScore}
                     <span className="text-[10px] text-muted-foreground font-normal">/495</span>
                   </div>
@@ -165,10 +165,10 @@ export function ResultView({ resultView }: ResultViewProps) {
 
                 <div className="space-y-0.5 border-l border-border/60">
                   <div className="text-[11px] text-muted-foreground flex items-center justify-center gap-1">
-                    <BookOpen className="w-3 h-3 text-emerald-400" />
+                    <BookOpen className="w-3 h-3 text-[#059669]" />
                     Reading
                   </div>
-                  <div className="text-lg font-black text-emerald-400">
+                  <div className="text-lg font-black text-[#059669]">
                     {attempt.estimatedReadingScore}
                     <span className="text-[10px] text-muted-foreground font-normal">/495</span>
                   </div>
@@ -181,17 +181,17 @@ export function ResultView({ resultView }: ResultViewProps) {
       </div>
 
       {/* 2. Legal Disclaimer */}
-      <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 text-xs text-muted-foreground flex items-start gap-3 shadow-sm">
-        <Info className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
+      <div className="rounded-xl border border-blue-200 bg-sky-500/5 p-4 text-xs text-muted-foreground flex items-start gap-3 shadow-sm">
+        <Info className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
         <div className="space-y-1 leading-relaxed">
-          <span className="font-semibold text-sky-300">Tuyên bố phương pháp quy đổi điểm:</span> {disclaimer}
+          <span className="font-semibold text-[#2563EB]">Tuyên bố phương pháp quy đổi điểm:</span> {disclaimer}
         </div>
       </div>
 
       {/* 3. Part-by-Part Score Breakdown */}
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-lg font-bold text-foreground">
-          <TrendingUp className="w-5 h-5 text-sky-400" />
+          <TrendingUp className="w-5 h-5 text-[#2563EB]" />
           Phân Tích Chi Tiết Từng Part (Part 1–7)
         </div>
 
@@ -212,10 +212,10 @@ export function ResultView({ resultView }: ResultViewProps) {
                   <span
                     className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                       isHigh
-                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                        ? 'bg-[#ECFDF5] text-[#059669] border border-emerald-200'
                         : isMid
-                        ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                        : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                        ? 'bg-[#FFF7ED] text-[#EA580C] border border-orange-200'
+                        : 'bg-red-50 text-red-600 border border-red-200'
                     }`}
                   >
                     {part.accuracy}%
@@ -247,13 +247,13 @@ export function ResultView({ resultView }: ResultViewProps) {
       {/* 4. AI Tutor Weakness Analysis & Targeted Plan */}
       <div className="rounded-2xl border border-purple-500/30 bg-purple-500/5 p-6 sm:p-8 space-y-6 shadow-md">
         <div className="flex items-center gap-3 border-b border-purple-500/20 pb-4">
-          <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
+          <div className="p-2.5 rounded-xl bg-purple-500/10 text-violet-600 border border-purple-500/20">
             <Bot className="w-6 h-6" />
           </div>
           <div>
             <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
               Chẩn Đoán Sư Phạm & Lộ Trình Khắc Phục Điểm Yếu
-              <Sparkles className="w-4 h-4 text-purple-400" />
+              <Sparkles className="w-4 h-4 text-violet-600" />
             </h3>
             <p className="text-xs text-muted-foreground">
               Phân tích chuyên sâu từ AI Tutor dựa trên dữ liệu làm bài thực tế của bạn
@@ -268,8 +268,8 @@ export function ResultView({ resultView }: ResultViewProps) {
 
         {/* Strong vs Weak highlights */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-2">
-            <div className="text-xs font-bold text-emerald-400 flex items-center gap-1.5 uppercase">
+          <div className="rounded-xl border border-emerald-200 bg-emerald-500/5 p-4 space-y-2">
+            <div className="text-xs font-bold text-[#059669] flex items-center gap-1.5 uppercase">
               <CheckCircle2 className="w-4 h-4" />
               Điểm Mạnh Nổi Bật (Strongest Parts)
             </div>
@@ -280,8 +280,8 @@ export function ResultView({ resultView }: ResultViewProps) {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-rose-500/30 bg-rose-500/5 p-4 space-y-2">
-            <div className="text-xs font-bold text-rose-400 flex items-center gap-1.5 uppercase">
+          <div className="rounded-xl border border-red-200 bg-rose-500/5 p-4 space-y-2">
+            <div className="text-xs font-bold text-red-600 flex items-center gap-1.5 uppercase">
               <AlertTriangle className="w-4 h-4" />
               Phần Yếu Cần Cải Thiện (Weakest Parts)
             </div>
@@ -304,7 +304,7 @@ export function ResultView({ resultView }: ResultViewProps) {
                 key={idx}
                 className="flex items-start gap-3 p-3 rounded-lg bg-background/40 border border-border/50 text-xs sm:text-sm text-foreground/90"
               >
-                <span className="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                <span className="w-5 h-5 rounded-full bg-purple-500/20 text-violet-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                   {idx + 1}
                 </span>
                 <span className="leading-relaxed">{action}</span>
@@ -327,14 +327,14 @@ export function ResultView({ resultView }: ResultViewProps) {
                   className="group flex flex-col justify-between p-3.5 rounded-lg border border-border/80 bg-background/60 hover:border-purple-500/50 hover:bg-purple-500/5 transition-all"
                 >
                   <div className="space-y-1">
-                    <span className="text-[10px] font-bold uppercase text-purple-400 font-mono">
+                    <span className="text-[10px] font-bold uppercase text-violet-600 font-mono">
                       {topic.skill}
                     </span>
-                    <h5 className="text-xs font-bold text-foreground group-hover:text-purple-300 transition-colors line-clamp-2">
+                    <h5 className="text-xs font-bold text-foreground group-hover:text-violet-600 transition-colors line-clamp-2">
                       {topic.title}
                     </h5>
                   </div>
-                  <div className="pt-3 flex items-center justify-end text-xs text-muted-foreground group-hover:text-purple-300 font-medium">
+                  <div className="pt-3 flex items-center justify-end text-xs text-muted-foreground group-hover:text-violet-600 font-medium">
                     Học ngay <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </Link>
@@ -349,7 +349,7 @@ export function ResultView({ resultView }: ResultViewProps) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
           <div className="space-y-1">
             <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-sky-400" />
+              <BookOpen className="w-5 h-5 text-[#2563EB]" />
               Xem Lại Toàn Bộ Câu Hỏi & Giải Thích Chi Tiết
             </h3>
             <p className="text-xs text-muted-foreground">
@@ -372,7 +372,7 @@ export function ResultView({ resultView }: ResultViewProps) {
               <button
                 onClick={() => setStatusFilter('incorrect')}
                 className={`px-3 py-1 rounded-md transition-all ${
-                  statusFilter === 'incorrect' ? 'bg-rose-500 text-white font-bold shadow-sm' : 'text-muted-foreground hover:text-rose-400'
+                  statusFilter === 'incorrect' ? 'bg-rose-500 text-white font-bold shadow-sm' : 'text-muted-foreground hover:text-red-600'
                 }`}
               >
                 Câu sai ({incorrectCount})
@@ -380,7 +380,7 @@ export function ResultView({ resultView }: ResultViewProps) {
               <button
                 onClick={() => setStatusFilter('correct')}
                 className={`px-3 py-1 rounded-md transition-all ${
-                  statusFilter === 'correct' ? 'bg-emerald-500 text-slate-950 font-bold shadow-sm' : 'text-muted-foreground hover:text-emerald-400'
+                  statusFilter === 'correct' ? 'bg-emerald-500 text-slate-950 font-bold shadow-sm' : 'text-muted-foreground hover:text-[#059669]'
                 }`}
               >
                 Câu đúng ({correctCount})
@@ -421,8 +421,8 @@ export function ResultView({ resultView }: ResultViewProps) {
                   key={review.questionId}
                   className={`rounded-2xl border p-5 sm:p-6 transition-all duration-200 space-y-4 shadow-sm ${
                     review.isCorrect
-                      ? 'border-emerald-500/30 bg-emerald-500/5'
-                      : 'border-rose-500/30 bg-rose-500/5'
+                      ? 'border-emerald-200 bg-emerald-500/5'
+                      : 'border-red-200 bg-rose-500/5'
                   }`}
                 >
                   {/* Question Header */}
@@ -438,11 +438,11 @@ export function ResultView({ resultView }: ResultViewProps) {
 
                     <div className="flex items-center gap-2">
                       {review.isCorrect ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#059669] bg-[#ECFDF5] px-2.5 py-1 rounded-full border border-emerald-200">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Đúng
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded-full border border-rose-500/20">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full border border-red-200">
                           <XCircle className="w-3.5 h-3.5" /> Sai
                         </span>
                       )}
@@ -451,8 +451,8 @@ export function ResultView({ resultView }: ResultViewProps) {
 
                   {/* Audio Player if Listening */}
                   {review.audioUrl && (
-                    <div className="rounded-lg bg-background/60 border border-sky-500/20 p-3 space-y-1">
-                      <div className="text-[11px] text-sky-400 font-semibold flex items-center gap-1">
+                    <div className="rounded-lg bg-background/60 border border-blue-200 p-3 space-y-1">
+                      <div className="text-[11px] text-[#2563EB] font-semibold flex items-center gap-1">
                         <Headphones className="w-3.5 h-3.5" /> Lời thoại / Audio nghe lại:
                       </div>
                       <audio controls src={review.audioUrl} className="w-full h-8 accent-sky-500" />
@@ -491,9 +491,9 @@ export function ResultView({ resultView }: ResultViewProps) {
 
                       let optClass = 'border-border/60 bg-background/40 text-muted-foreground';
                       if (isCorrectAnswer) {
-                        optClass = 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300 font-bold ring-1 ring-emerald-500/40';
+                        optClass = 'border-emerald-500/60 bg-[#ECFDF5] text-[#059669] font-bold ring-1 ring-emerald-500/40';
                       } else if (isSelected && !review.isCorrect) {
-                        optClass = 'border-rose-500/60 bg-rose-500/15 text-rose-300 font-medium line-through';
+                        optClass = 'border-rose-500/60 bg-red-50 text-red-600 font-medium line-through';
                       }
 
                       return (
@@ -506,12 +506,12 @@ export function ResultView({ resultView }: ResultViewProps) {
                             <span>{opt.text}</span>
                           </div>
                           {isCorrectAnswer && (
-                            <span className="text-[10px] uppercase font-bold text-emerald-400 shrink-0">
+                            <span className="text-[10px] uppercase font-bold text-[#059669] shrink-0">
                               (Đáp án đúng)
                             </span>
                           )}
                           {isSelected && !review.isCorrect && (
-                            <span className="text-[10px] uppercase font-bold text-rose-400 shrink-0">
+                            <span className="text-[10px] uppercase font-bold text-red-600 shrink-0">
                               (Bạn chọn)
                             </span>
                           )}
@@ -522,7 +522,7 @@ export function ResultView({ resultView }: ResultViewProps) {
 
                   {/* Official Vietnamese Explanation Box */}
                   <div className="rounded-xl bg-background/70 border border-border/70 p-4 space-y-1.5 text-xs sm:text-sm">
-                    <div className="text-xs font-bold text-sky-400 flex items-center gap-1.5 uppercase">
+                    <div className="text-xs font-bold text-[#2563EB] flex items-center gap-1.5 uppercase">
                       <HelpCircle className="w-3.5 h-3.5" />
                       Giải Thích Chi Tiết:
                     </div>
@@ -536,7 +536,7 @@ export function ResultView({ resultView }: ResultViewProps) {
                     {!chatState.open ? (
                       <button
                         onClick={() => toggleAiChat(review.questionId)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-400 hover:text-purple-300 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-600 hover:text-violet-600 transition-colors"
                       >
                         <Bot className="w-4 h-4" />
                         Hỏi AI Tutor đào sâu câu này
@@ -544,7 +544,7 @@ export function ResultView({ resultView }: ResultViewProps) {
                     ) : (
                       <div className="rounded-xl border border-purple-500/30 bg-purple-500/10 p-4 space-y-3 animate-in fade-in-50">
                         <div className="flex items-center justify-between">
-                          <div className="text-xs font-bold text-purple-300 flex items-center gap-1.5">
+                          <div className="text-xs font-bold text-violet-600 flex items-center gap-1.5">
                             <Bot className="w-4 h-4" />
                             Gia Sư AI Giải Thích Trực Tiếp
                           </div>

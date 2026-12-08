@@ -57,15 +57,15 @@ export function SkillsView({ catalog }: SkillsViewProps) {
   const getSkillIcon = (skill: string) => {
     switch (skill) {
       case 'listening':
-        return <Headphones className="h-5 w-5 text-sky-400" />;
+        return <Headphones className="h-5 w-5 text-[#2563EB]" />;
       case 'reading':
-        return <BookOpen className="h-5 w-5 text-emerald-400" />;
+        return <BookOpen className="h-5 w-5 text-[#059669]" />;
       case 'writing':
-        return <PenTool className="h-5 w-5 text-amber-400" />;
+        return <PenTool className="h-5 w-5 text-[#EA580C]" />;
       case 'speaking':
-        return <Mic className="h-5 w-5 text-purple-400" />;
+        return <Mic className="h-5 w-5 text-violet-600" />;
       default:
-        return <Sparkles className="h-5 w-5 text-sky-400" />;
+        return <Sparkles className="h-5 w-5 text-[#2563EB]" />;
     }
   };
 
@@ -87,16 +87,16 @@ export function SkillsView({ catalog }: SkillsViewProps) {
   return (
     <div className="space-y-8 pb-12">
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-2xl border border-sky-500/20 bg-gradient-to-br from-slate-900/90 via-slate-900/95 to-slate-950 p-6 sm:p-8 shadow-xl">
+      <div className="relative overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-slate-900/90 via-slate-900/95 to-slate-950 p-6 sm:p-8 shadow-xl">
         <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-[#2563EB]">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Four Skills Mastery • Tích hợp Adaptive Learning</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             Luyện tập Toàn diện 4 Kỹ năng
           </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
             Học chuẩn hóa đủ bốn kỹ năng <strong>Listening, Reading, Writing, Speaking</strong>.
             Tất cả bài học đều được tích hợp trực tiếp vào Kế hoạch ngày, Chuỗi ngày học (Streak),
             Sổ từ vựng và AI Tutor hỗ trợ phân tích chuyên sâu.
@@ -105,28 +105,28 @@ export function SkillsView({ catalog }: SkillsViewProps) {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
             <div className="rounded-xl border border-border/60 bg-secondary/30 p-3">
               <div className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <Headphones className="h-3.5 w-3.5 text-sky-400" />
+                <Headphones className="h-3.5 w-3.5 text-[#2563EB]" />
                 Listening
               </div>
               <div className="text-sm font-bold text-foreground mt-0.5">Audio chuẩn bản xứ</div>
             </div>
             <div className="rounded-xl border border-border/60 bg-secondary/30 p-3">
               <div className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+                <BookOpen className="h-3.5 w-3.5 text-[#059669]" />
                 Reading
               </div>
               <div className="text-sm font-bold text-foreground mt-0.5">Văn bản công sở</div>
             </div>
             <div className="rounded-xl border border-border/60 bg-secondary/30 p-3">
               <div className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <PenTool className="h-3.5 w-3.5 text-amber-400" />
+                <PenTool className="h-3.5 w-3.5 text-[#EA580C]" />
                 Writing
               </div>
               <div className="text-sm font-bold text-foreground mt-0.5">Chấm AI 4 Rubric</div>
             </div>
             <div className="rounded-xl border border-border/60 bg-secondary/30 p-3">
               <div className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <Mic className="h-3.5 w-3.5 text-purple-400" />
+                <Mic className="h-3.5 w-3.5 text-violet-600" />
                 Speaking
               </div>
               <div className="text-sm font-bold text-foreground mt-0.5">Transcript-First</div>
@@ -136,7 +136,7 @@ export function SkillsView({ catalog }: SkillsViewProps) {
       </div>
 
       {errorMessage && (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">
+        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
           ⚠️ {errorMessage}
         </div>
       )}
@@ -157,7 +157,7 @@ export function SkillsView({ catalog }: SkillsViewProps) {
               onClick={() => setSelectedFilter(tab.id as SkillFilter)}
               className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium transition-all ${
                 selectedFilter === tab.id
-                  ? 'bg-sky-500 text-slate-950 font-bold shadow-md shadow-sky-500/20'
+                  ? 'bg-[#2563EB] text-white font-bold shadow-md shadow-sm'
                   : 'bg-secondary/60 text-muted-foreground hover:bg-secondary hover:text-foreground'
               }`}
             >
@@ -184,7 +184,7 @@ export function SkillsView({ catalog }: SkillsViewProps) {
               onClick={() => setStatusFilter('ready')}
               className={`rounded-md px-2.5 py-1 transition-all ${
                 statusFilter === 'ready'
-                  ? 'bg-emerald-500/20 text-emerald-300 font-semibold shadow-sm'
+                  ? 'bg-[#ECFDF5] text-[#059669] font-semibold shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -194,7 +194,7 @@ export function SkillsView({ catalog }: SkillsViewProps) {
               onClick={() => setStatusFilter('planned')}
               className={`rounded-md px-2.5 py-1 transition-all ${
                 statusFilter === 'planned'
-                  ? 'bg-amber-500/20 text-amber-300 font-semibold shadow-sm'
+                  ? 'bg-[#FFF7ED] text-[#EA580C] font-semibold shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -215,7 +215,7 @@ export function SkillsView({ catalog }: SkillsViewProps) {
               key={item.slug}
               className={`group relative flex flex-col justify-between rounded-xl border p-5 transition-all duration-200 ${
                 isReady
-                  ? 'border-border/80 bg-card hover:border-sky-500/40 hover:shadow-lg hover:shadow-sky-500/5'
+                  ? 'border-border/80 bg-card hover:border-blue-200 hover:shadow-lg hover:shadow-sm'
                   : 'border-border/40 bg-card/40 opacity-75'
               }`}
             >
@@ -238,7 +238,7 @@ export function SkillsView({ catalog }: SkillsViewProps) {
                       Level {item.level}
                     </Badge>
                     {isReady ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#059669]">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         Sẵn sàng học
                       </span>
@@ -251,7 +251,7 @@ export function SkillsView({ catalog }: SkillsViewProps) {
                 </div>
 
                 {/* Title & Description */}
-                <h3 className="text-base sm:text-lg font-bold text-foreground mb-2 group-hover:text-sky-400 transition-colors">
+                <h3 className="text-base sm:text-lg font-bold text-foreground mb-2 group-hover:text-[#2563EB] transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 mb-4 leading-relaxed">
@@ -266,7 +266,7 @@ export function SkillsView({ catalog }: SkillsViewProps) {
                     </div>
                     {item.highlights.map((hl, hIdx) => (
                       <div key={hIdx} className="text-xs text-foreground/85 flex items-center gap-2">
-                        <span className="text-sky-400">✓</span>
+                        <span className="text-[#2563EB]">✓</span>
                         <span>{hl}</span>
                       </div>
                     ))}
@@ -286,7 +286,7 @@ export function SkillsView({ catalog }: SkillsViewProps) {
                     type="button"
                     onClick={() => handleStartPractice(item.slug)}
                     disabled={isPending}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-slate-950 transition-all shadow-sm shadow-sky-500/20 active:scale-95 disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-slate-950 transition-all shadow-sm shadow-sm active:scale-95 disabled:opacity-50 cursor-pointer"
                   >
                     {isLoading ? (
                       <span>Đang mở bài học...</span>
