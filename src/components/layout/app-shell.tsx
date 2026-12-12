@@ -17,6 +17,7 @@ import {
   Settings,
   LogOut,
   BookOpen,
+  ShieldCheck,
 } from 'lucide-react';
 import { signOutAction } from '@/modules/auth/actions';
 import { cn } from '@/lib/utils';
@@ -27,6 +28,7 @@ export interface AppShellProps {
   email?: string;
   cefrLevel?: string;
   dueWordsCount?: number;
+  isAdmin?: boolean;
   streak?: {
     currentStreak: number;
     hasStudiedToday: boolean;
@@ -39,6 +41,7 @@ export function AppShell({
   email,
   cefrLevel = 'A1',
   dueWordsCount = 0,
+  isAdmin = false,
   streak,
 }: AppShellProps) {
   const pathname = usePathname();
@@ -182,8 +185,22 @@ export function AppShell({
           })}
         </nav>
 
-        {/* Secondary Sidebar Footer: Quick Link to Assessment */}
-        <div className="p-3 border-t border-slate-100">
+        {/* Secondary Sidebar Footer: Admin & Assessment */}
+        <div className="p-3 border-t border-slate-100 space-y-1">
+          {isAdmin && (
+            <Link
+              href="/admin"
+              className={cn(
+                'flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap',
+                pathname.startsWith('/admin')
+                  ? 'bg-blue-50 text-[#2563EB]'
+                  : 'text-[#2563EB] hover:bg-blue-50/70'
+              )}
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0" />
+              <span>Quản trị nội dung</span>
+            </Link>
+          )}
           <Link
             href="/assessment"
             className={cn(
@@ -263,6 +280,15 @@ export function AppShell({
             </nav>
 
             <div className="p-3 border-t border-slate-100 space-y-1">
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-[#2563EB] hover:bg-blue-50"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>Quản trị nội dung</span>
+                </Link>
+              )}
               <Link
                 href="/assessment"
                 className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"

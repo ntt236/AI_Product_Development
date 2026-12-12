@@ -37,6 +37,49 @@ export function getCuratedVocabularyList(): CuratedVocabularyItem[] {
 }
 
 /**
+ * Returns curated vocabulary merged with admin-managed items from public.vocabulary_items
+ */
+export async function getCuratedVocabularyWithDb(): Promise<CuratedVocabularyItem[]> {
+  const baseItems = [...CURATED_VOCABULARY_BANK];
+  const seen = new Set(baseItems.map((i) => normalizeWord(i.word)));
+
+  try {
+    const admin = createAdminClient();
+    const { data, error } = await admin
+      .from('vocabulary_items')
+      .select('id, word, part_of_speech, ipa, meaning_vi, example, note, level, topic')
+      .order('created_at', { ascending: false })
+      .limit(200);
+
+    if (!error && Array.isArray(data)) {
+      const dbItems: CuratedVocabularyItem[] = [];
+      for (const row of data) {
+        const norm = normalizeWord(row.word || '');
+        if (!norm || seen.has(norm)) continue;
+        seen.add(norm);
+        dbItems.push({
+          id: row.id,
+          word: row.word,
+          word_normalized: norm,
+          part_of_speech: row.part_of_speech || 'noun',
+          ipa: row.ipa || '',
+          meaning_vi: row.meaning_vi,
+          example: row.example || '',
+          note: row.note || undefined,
+          level: row.level || 'a2',
+          topic: row.topic || 'daily',
+        });
+      }
+      return [...dbItems, ...baseItems];
+    }
+  } catch {
+    // Fallback to static curated bank
+  }
+
+  return baseItems;
+}
+
+/**
  * Retrieves the user's personal vocabulary notebook
  */
 export async function getUserVocabularyList(userId: string): Promise<UserVocabularyItem[]> {

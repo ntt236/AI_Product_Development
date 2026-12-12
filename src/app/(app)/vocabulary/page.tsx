@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getCurrentUserProfile } from '@/modules/profile/services';
 import {
-  getCuratedVocabularyList,
+  getCuratedVocabularyWithDb,
   getDueVocabularyList,
   getUserVocabularyList,
   getVocabularyStats,
@@ -29,8 +29,8 @@ export default async function VocabularyPage() {
     redirect('/onboarding');
   }
 
-  const curated = getCuratedVocabularyList();
-  const [notebook, dueList, stats] = await Promise.all([
+  const [curated, notebook, dueList, stats] = await Promise.all([
+    getCuratedVocabularyWithDb(),
     getUserVocabularyList(user.id),
     getDueVocabularyList(user.id),
     getVocabularyStats(user.id),

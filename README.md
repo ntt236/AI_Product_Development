@@ -139,10 +139,10 @@ Web application học tiếng Anh cá nhân hóa chuẩn **CEFR** và luyện th
 
 Các tài khoản mẫu đã được khởi tạo sẵn trên môi trường demo để kiểm thử nhanh toàn bộ luồng chức năng:
 
-| Role | Email | Password | CEFR Level |
-| :--- | :--- | :--- | :---: |
-| **Admin / Reviewer** | `admin@engrise.dev` | `Admin@123456` | `B2` |
-| **User / Learner** | `user@engrise.dev` | `User@123456` | `A2` |
+| Role | Email | Password | Permissions |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@engrise.dev` | `Admin@123456` | Học viên (`B2`) + Truy cập `/admin` (quản lý từ vựng giáo trình, xuất bản/ẩn đề thi TOEIC, xem học viên) |
+| **User / Learner** | `user@engrise.dev` | `User@123456` | Học viên (`A2`) — đầy đủ luồng học tập, Flashcards, 4 Kỹ năng & TOEIC |
 
 > Bạn cũng có thể đăng ký tài khoản mới trực tiếp tại `/register` để trải nghiệm đầy đủ luồng Onboarding và Placement Test từ đầu.
 

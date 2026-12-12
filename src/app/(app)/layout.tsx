@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getCurrentUserProfile } from '@/modules/profile/services';
 import { getUserStreak } from '@/modules/streak/services';
 import { getVocabularyStats } from '@/modules/vocabulary/services';
+import { isAdminUser } from '@/modules/admin/auth';
 import { AppShell } from '@/components/layout/app-shell';
 
 export default async function AuthenticatedAppLayout({
@@ -31,6 +32,7 @@ export default async function AuthenticatedAppLayout({
       email={user.email}
       cefrLevel={profile?.estimated_level || 'A1'}
       dueWordsCount={vocabStats.dueWords}
+      isAdmin={isAdminUser(user)}
       streak={{
         currentStreak: streak.currentStreak,
         hasStudiedToday: streak.hasStudiedToday,
