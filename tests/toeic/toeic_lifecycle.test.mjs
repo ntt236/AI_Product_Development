@@ -327,7 +327,7 @@ describe('Phase 8 — TOEIC Preparation & Mock Exams Lifecycle Suite', () => {
   it('8. Service chấm thi submitToeicTest sử dụng admin client khi cập nhật kết quả và điểm số', () => {
     const servicesPath = join(process.cwd(), 'src', 'modules', 'toeic', 'services.ts');
     assert.ok(existsSync(servicesPath), 'File src/modules/toeic/services.ts phải tồn tại');
-    const serviceCode = readFileSync(servicesPath, 'utf8');
+    const serviceCode = readFileSync(servicesPath, 'utf8').replace(/\r\n/g, '\n');
 
     // Must use admin client to update assessment_attempts and assessment_answers
     assert.ok(

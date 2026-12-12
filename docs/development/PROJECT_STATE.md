@@ -1,8 +1,8 @@
 # Project State — AI English Learning Platform
 
-**Last Updated:** 2026-10-22  
+**Last Updated:** 2026-12-12  
 **Active Branch:** `phase-8`  
-**Current Phase:** Phase 8 — Comprehensive TOEIC Preparation & Full-Length Mock Exams  
+**Current Phase:** Phase 8 — Modern Light Editorial Redesign & TOEIC Preparation  
 **Next Phase:** Phase 9 — Advanced Gamification, Leaderboards & Community Challenges  
 
 ---
