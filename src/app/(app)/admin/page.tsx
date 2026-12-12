@@ -27,7 +27,7 @@ export default async function AdminPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-7 pb-16">
-      <AdminPortalView initialData={data} />
+      <AdminPortalView initialData={data} currentAdminId={user.id} />
     </main>
   );
 }
