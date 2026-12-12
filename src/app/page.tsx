@@ -15,8 +15,8 @@ import {
 export default async function HomePage() {
   const isSupabaseConfigured = Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+    (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
   );
 
   let user = null;
@@ -165,7 +165,7 @@ export default async function HomePage() {
                 <span>Bảo mật &amp; Toàn vẹn tiến độ</span>
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Dữ liệu học tập, điểm thi và chuỗi ngày học được đồng bộ an toàn theo từng tài khoản cá nhân trên Supabase.
+                Dữ liệu học tập, điểm thi và chuỗi ngày học được đồng bộ an toàn theo từng tài khoản cá nhân.
               </p>
             </CardContent>
           </Card>
