@@ -19,6 +19,7 @@ Web application học tiếng Anh cá nhân hóa chuẩn **CEFR** và luyện th
 - [Project Structure](#project-structure)
 - [Prerequisites](#prerequisites)
 - [Getting Started](#getting-started)
+- [Demo Accounts](#demo-accounts)
 - [Environment Variables](#environment-variables)
 - [Available Scripts](#available-scripts)
 - [Testing](#testing)
@@ -131,6 +132,19 @@ Web application học tiếng Anh cá nhân hóa chuẩn **CEFR** và luyện th
    npm run dev
    ```
    Ứng dụng chạy mặc định tại `http://localhost:3000`.
+
+---
+
+## Demo Accounts
+
+Các tài khoản mẫu đã được khởi tạo sẵn trên môi trường demo để kiểm thử nhanh toàn bộ luồng chức năng:
+
+| Role | Email | Password | CEFR Level |
+| :--- | :--- | :--- | :---: |
+| **Admin / Reviewer** | `admin@engrise.dev` | `Admin@123456` | `B2` |
+| **User / Learner** | `user@engrise.dev` | `User@123456` | `A2` |
+
+> Bạn cũng có thể đăng ký tài khoản mới trực tiếp tại `/register` để trải nghiệm đầy đủ luồng Onboarding và Placement Test từ đầu.
 
 ---
 
