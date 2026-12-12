@@ -1,5 +1,6 @@
 # EngRise — Adaptive English Learning Platform
 
+[![CI](https://github.com/ntt236/AI_Product_Development/actions/workflows/ci.yml/badge.svg)](https://github.com/ntt236/AI_Product_Development/actions/workflows/ci.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-15.5-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
