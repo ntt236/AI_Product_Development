@@ -39,3 +39,9 @@ next-env.d.ts
 /.antigravitycli/
 /.gemini/
 /.fleet/
+/.agents/mcp_config.json
+
+# temporary audio processing artifacts
+scripts/*.mp3
+public/audio/toeic/real_exam/toeic_test_01_full.mp3
+public/audio/toeic/real_exam/test_slice_q1.mp3
